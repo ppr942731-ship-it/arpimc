@@ -87,3 +87,31 @@
 .owner-home-popup-content a{display:inline-block;margin-top:8px;padding:10px 14px;border-radius:9px;background:var(--primary,#06f);color:#fff;text-decoration:none;font-weight:800}
 .owner-home-popup-close{position:absolute;right:10px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#0008;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .catalog-toolbar{display:flex;align-items:center;gap:10px;margin:4px 0 2px}.catalog-search{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-height:44px;padding:0 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}.catalog-search svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}.catalog-search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:12px}.catalog-search input::placeholder{color:var(--muted)}.catalog-search button{width:26px;height:26px;border:0;border-radius:50%;background:var(--bg-alt);color:var(--muted);font-size:18px;line-height:1;cursor:pointer}.search-summary{min-width:max-content;color:var(--muted);font-size:11px;font-weight:700}.filter-count{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:3px;padding:0 5px;border-radius:999px;background:var(--bg-alt);color:var(--primary);font-size:10px}.filter-tab.active .filter-count{background:#ffffff33;color:#fff}.not-found-code{padding:10px 12px;border-radius:10px;background:var(--bg-alt);color:var(--primary);font:800 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em}@media(max-width:520px){.catalog-toolbar{align-items:stretch;flex-direction:column;gap:6px}.search-summary{min-height:16px}.filter-tab{padding-inline:11px}}
+
+/* Gallery preview for skins and addons */
+.preview-frame-wrap{position:relative}
+.gallery-controls{position:absolute;z-index:2;left:10px;right:10px;bottom:58px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.gallery-arrow{width:36px;height:36px;border:1px solid #ffffff66;border-radius:50%;background:#07111dcc;color:#fff;font-size:28px;line-height:1;cursor:pointer;pointer-events:auto;display:grid;place-items:center;padding:0}
+.gallery-counter{padding:7px 11px;border-radius:999px;background:#07111dcc;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em}
+.gallery-thumbs{position:absolute;z-index:2;left:9px;right:9px;bottom:9px;display:flex;gap:7px;overflow-x:auto;padding:3px;scrollbar-width:thin}
+.gallery-thumb{width:48px;height:48px;flex:0 0 48px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:#07111dcc;cursor:pointer;opacity:.75;box-shadow:0 2px 8px #0004}
+.gallery-thumb.active{border-color:#fff;opacity:1;transform:translateY(-2px)}
+.gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.preview-frame-wrap.skin-preview>.preview-image,.preview-frame-wrap.addon-preview>.preview-image{padding-bottom:0}
+
+/* Ios Thame: glass cards and swipeable iPhone-style bottom navigation */
+[data-theme="ios"]{--bg:#f2f2f7;--bg-alt:#e5e5ea;--surface:#ffffffd9;--text:#111114;--muted:#6e6e73;--primary:#007aff;--primary2:#005ecb;--border:#00000016;--shadow:0 7px 24px #0000000d;--shadow2:0 10px 30px #00000018;--r:14px;--rl:20px}
+[data-theme="ios"] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;background:linear-gradient(180deg,#f8f8fa 0,var(--bg) 42%,#e9e9ee 100%)}
+[data-theme="ios"] .site-header{background:#ffffffcc;border-bottom-color:#00000012;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+[data-theme="ios"] .brand img{border-radius:12px}.ios-theme-spacer{display:none}
+[data-theme="ios"] .content-card,[data-theme="ios"] .detail-info,[data-theme="ios"] .stat-card,[data-theme="ios"] .info-card{border-color:#0000000e;box-shadow:var(--shadow)}
+[data-theme="ios"] .content-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+[data-theme="ios"] .card-button,[data-theme="ios"] .action-button{border-radius:12px;background:var(--primary)}
+[data-theme="ios"] .bottom-nav{height:78px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));display:flex;align-items:stretch;justify-content:flex-start;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;background:#ffffffd9;border-top:1px solid #00000012;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+[data-theme="ios"] .bottom-nav::-webkit-scrollbar{display:none}
+[data-theme="ios"] .nav-item{min-width:76px;flex:0 0 76px;scroll-snap-align:center;border-radius:15px;gap:2px;color:#8e8e93;font-size:10px;transition:background .18s,color .18s,transform .18s}
+[data-theme="ios"] .nav-item svg{width:22px;height:22px}.ios-theme-spacer+.nav-item,.nav-item.active{color:var(--primary)}
+[data-theme="ios"] .nav-item.active{background:#007aff18;transform:translateY(-1px)}
+[data-theme="ios"] .theme-panel{background:#f8f8facc;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+[data-theme="ios"] .theme-choice{background:#fff;border-color:#00000012;border-radius:13px}
+@media(max-width:650px){.gallery-controls{bottom:60px}.gallery-thumb{width:44px;height:44px;flex-basis:44px}[data-theme="ios"] .bottom-nav{gap:6px;padding-inline:9px}[data-theme="ios"] .nav-item{min-width:74px;flex-basis:74px}}
