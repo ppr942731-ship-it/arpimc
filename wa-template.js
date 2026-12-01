@@ -1,4 +1,4 @@
-/* Locked WhatsApp share template: v4. Keep this format stable across JSON updates. */
+/* Locked WhatsApp share template: v5. Keep this format stable across JSON updates. */
 (function(){
   const SUPPORT='saweria.co/arpimc | sociabuzz.com/arpi_mc/tribe';
   const LINKTREE='https://linktr.ee/marple.v2';
@@ -34,7 +34,7 @@
  ✧ ▬▭▬ ▬▭▬ ✦✧✦ ▬▭▬ ▬▭▬ ✧
 📦 *Nama*: ${item.nama||'Minecraft Addon'}
 📝 *Deskripsi*: ${item.deskripsi||'-'}
-👑 *Credit*: ${creatorFrom(item)||'-'}
+📏 *Ukuran*: ${item.ukuran||'-'}
  ▸ *Link hasil ArpiMC Zone* ⤵
 > ${preview}
 ━━━━━━━━━━━━━━━
@@ -53,5 +53,5 @@ ${item.deskripsi||''}
 ━━━━━━━━━━━━━━━
 \`Buka link untuk melihat preview dan tombol unduh.\``;
   };
-  window.ARPIMC_WA_TEMPLATE=Object.freeze({version:'locked-v4',render});
+  window.ARPIMC_WA_TEMPLATE=Object.freeze({version:'locked-v5',render});
 })();
