@@ -1,6 +1,8 @@
 const { validSession } = require('../_owner');
+const { securityHeaders } = require('../_security');
 
 module.exports = async (req, res) => {
+  securityHeaders(res);
   if (req.method !== 'GET' || !validSession(req)) {
     res.statusCode = 404;
     res.setHeader('Cache-Control', 'no-store');

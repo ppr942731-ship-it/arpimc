@@ -1,3 +1,4 @@
+const { rateLimit, securityHeaders } = require('../_security');
 const PUBLIC_FIREBASE_CONFIG = {
   apiKey: 'AIzaSyCVYTdA1yCNd0c1_WgzNkL4p_AOTKvTPcU',
   authDomain: 'arpimc-zone.firebaseapp.com',
@@ -10,6 +11,8 @@ const PUBLIC_FIREBASE_CONFIG = {
 };
 
 module.exports = async (req, res) => {
+  securityHeaders(res);
+  if (!rateLimit(req, res, 'firebase-config', 60, 60 * 1000)) return;
   if (req.method !== 'GET') {
     res.statusCode = 405;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');

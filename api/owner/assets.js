@@ -1,4 +1,5 @@
 const { ALLOWED_FILES, body, readGithubFile, readGithubTextFile, send, syncFallbackData, validSession, writeGithubFile } = require('../_owner');
+const { rateLimit, requireAllowedOrigin } = require('../_security');
 
 function validPayload(file, items) {
   if (!ALLOWED_FILES.has(file)) return false;
@@ -7,6 +8,8 @@ function validPayload(file, items) {
 }
 
 module.exports = async (req, res) => {
+  if (!rateLimit(req, res, 'owner-assets', 30, 60 * 1000)) return;
+  if (req.method !== 'GET' && !requireAllowedOrigin(req, res)) return;
   if (!validSession(req)) return send(res, 401, { error: 'Session owner tidak valid.' });
   try {
     if (req.method === 'GET') {
@@ -42,7 +45,7 @@ module.exports = async (req, res) => {
     return send(res, 200, { ok: true, file, fallback });
   } catch (error) {
     console.error('[owner/assets]', error);
-    const status = /^GitHub (read|write)/.test(error.message) ? 502 : 500;
+    const status = error.status === 413 ? 413 : (/^GitHub (read|write)/.test(error.message) ? 502 : 500);
     return send(res, status, { error: `GitHub API gagal. ${error.message}` });
   }
 };

@@ -1,7 +1,9 @@
 const { body, calculatorCodeMatches, clearAttempts, failedAttempts, send, setAttemptCookie, setUnlock, unlockToken } = require('../_owner');
+const { rateLimit, requireAllowedOrigin } = require('../_security');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
+  if (!rateLimit(req, res, 'owner-unlock', 8, 10 * 60 * 1000) || !requireAllowedOrigin(req, res)) return;
   try {
     const input = await body(req);
     const attempts = failedAttempts(req);

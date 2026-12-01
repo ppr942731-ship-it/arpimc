@@ -1,4 +1,5 @@
 const crypto = require('node:crypto');
+const { securityHeaders } = require('./_security');
 
 const ALLOWED_FILES = new Set(['skins.json', 'addons.json', 'games.json', 'data.json']);
 const CATALOG_FILES = ['skins.json', 'addons.json', 'games.json', 'data.json'];
@@ -14,6 +15,7 @@ function env(name) {
 }
 
 function send(res, status, payload) {
+  securityHeaders(res);
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(payload));
@@ -98,10 +100,18 @@ function clearSession(res) {
   res.setHeader('Set-Cookie', `${OWNER_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=0`);
 }
 
-async function body(req) {
+async function body(req, maxBytes = 5 * 1024 * 1024) {
   if (req.body && typeof req.body === 'object') return req.body;
-  let raw = '';
-  for await (const chunk of req) raw += chunk;
+  let raw = '', bytes = 0;
+  for await (const chunk of req) {
+    bytes += Buffer.byteLength(chunk);
+    if (bytes > maxBytes) {
+      const error = new Error('Request terlalu besar.');
+      error.status = 413;
+      throw error;
+    }
+    raw += chunk;
+  }
   return raw ? JSON.parse(raw) : {};
 }
 
