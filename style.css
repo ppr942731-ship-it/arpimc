@@ -99,39 +99,6 @@
 .gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .preview-frame-wrap.skin-preview>.preview-image,.preview-frame-wrap.addon-preview>.preview-image{padding-bottom:0}
 
-/* Ios Thame: glass cards and swipeable iPhone-style bottom navigation */
-[data-theme="ios"]{--bg:#f2f2f7;--bg-alt:#e5e5ea;--surface:#ffffffd9;--text:#111114;--muted:#6e6e73;--primary:#007aff;--primary2:#005ecb;--border:#00000016;--shadow:0 7px 24px #0000000d;--shadow2:0 10px 30px #00000018;--r:14px;--rl:20px}
-[data-theme="ios"] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;background:linear-gradient(180deg,#f8f8fa 0,var(--bg) 42%,#e9e9ee 100%)}
-[data-theme="ios"] .site-header{background:#ffffffcc;border-bottom-color:#00000012;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
-[data-theme="ios"] .brand img{border-radius:12px}.ios-theme-spacer{display:none}
-[data-theme="ios"] .content-card,[data-theme="ios"] .detail-info,[data-theme="ios"] .stat-card,[data-theme="ios"] .info-card{border-color:#0000000e;box-shadow:var(--shadow)}
-[data-theme="ios"] .content-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
-[data-theme="ios"] .card-button,[data-theme="ios"] .action-button{border-radius:12px;background:var(--primary)}
-[data-theme="ios"] .bottom-nav{height:78px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));display:flex;align-items:stretch;justify-content:flex-start;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;background:#ffffffd9;border-top:1px solid #00000012;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-[data-theme="ios"] .bottom-nav::-webkit-scrollbar{display:none}
-[data-theme="ios"] .nav-item{min-width:76px;flex:0 0 76px;scroll-snap-align:center;border-radius:15px;gap:2px;color:#8e8e93;font-size:10px;transition:background .18s,color .18s,transform .18s}
-[data-theme="ios"] .nav-item svg{width:22px;height:22px}.ios-theme-spacer+.nav-item,.nav-item.active{color:var(--primary)}
-[data-theme="ios"] .nav-item.active{background:#007aff18;transform:translateY(-1px)}
-[data-theme="ios"] .theme-panel{background:#f8f8facc;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-[data-theme="ios"] .theme-choice{background:#fff;border-color:#00000012;border-radius:13px}
-@media(max-width:650px){.gallery-controls{bottom:60px}.gallery-thumb{width:44px;height:44px;flex-basis:44px}[data-theme="ios"] .bottom-nav{gap:6px;padding-inline:9px}[data-theme="ios"] .nav-item{min-width:74px;flex-basis:74px}}
-
-/* Refined iOS Theme: stable pill navigation and safe-area handling */
-[data-theme="ios"]{--bg:#f2f2f7;--bg-alt:#e5e5ea;--surface:#ffffffeb;--text:#111114;--muted:#6e6e73;--primary:#007aff;--primary2:#005ecb;--border:#00000014;--shadow:0 8px 26px #0000000d;--shadow2:0 12px 34px #00000018;--r:15px;--rl:22px}
-[data-theme="ios"] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;background:linear-gradient(180deg,#fbfbfd 0,#f2f2f7 48%,#e8e8ed 100%);padding-bottom:96px}
-[data-theme="ios"] .site-header{background:#ffffffd9;border-bottom:1px solid #00000012;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-[data-theme="ios"] .brand img{border-radius:12px;box-shadow:0 2px 8px #0002}
-[data-theme="ios"] .content-card,[data-theme="ios"] .detail-info,[data-theme="ios"] .stat-card,[data-theme="ios"] .info-card{border-color:#0000000d;box-shadow:var(--shadow)}
-[data-theme="ios"] .content-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
-[data-theme="ios"] .card-button,[data-theme="ios"] .action-button{border-radius:13px;background:var(--primary)}
-[data-theme="ios"] .bottom-nav{height:82px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:stretch;justify-content:center;gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;background:#ffffffd9;border-top:1px solid #00000012;backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px)}
-[data-theme="ios"] .bottom-nav::-webkit-scrollbar{display:none}
-[data-theme="ios"] .nav-item{width:clamp(72px,calc((100vw - 52px)/4),104px);min-width:72px;max-width:104px;flex:0 0 auto;scroll-snap-align:center;border-radius:16px;gap:3px;color:#8e8e93;font-size:10px;line-height:1;white-space:nowrap;transition:background .18s,color .18s,transform .18s}
-[data-theme="ios"] .nav-item svg{width:22px;height:22px}.nav-item.active{color:var(--primary)}
-[data-theme="ios"] .nav-item.active{background:#007aff18;color:var(--primary);transform:translateY(-1px)}
-[data-theme="ios"] .theme-panel{background:#f8f8facc;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-[data-theme="ios"] .theme-choice{background:#fff;border-color:#00000012;border-radius:13px}
-@media(max-width:520px){[data-theme="ios"] .bottom-nav{justify-content:flex-start;gap:6px;padding-inline:9px}[data-theme="ios"] .nav-item{width:74px;min-width:74px;max-width:74px}}
 
 /* Coslo Theme adapted from the beta repository */
 [data-theme="coslo"]{--bg:#081015;--bg-alt:#16252b;--surface:var(--coslo-surface,#101820);--text:var(--coslo-text,#fff);--muted:#c3d0d5;--primary:var(--coslo-accent,#00b894);--primary2:var(--coslo-accent,#00b894);--border:#ffffff33;--shadow:0 3px 14px #00000061;--shadow2:0 8px 28px #00000080}
