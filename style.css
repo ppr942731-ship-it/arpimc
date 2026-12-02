@@ -109,5 +109,10 @@
 [data-theme="coslo"] .coslo-background{z-index:0}
 [data-theme="coslo"] .container{position:relative;z-index:1}
 
-/* Quick page scrolling for touch devices */
-html{scroll-behavior:smooth}.scroll-tools{position:fixed;right:12px;bottom:86px;z-index:30;display:grid;gap:7px}.scroll-tools button{width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);box-shadow:var(--shadow2);font-size:20px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation;opacity:.88}.scroll-tools button:active{transform:scale(.92);opacity:1}@media(max-width:520px){.scroll-tools{right:9px;bottom:86px}.scroll-tools button{width:42px;height:42px}}
+/* Scrollbar native: dapat disentuh dan diseret ke atas, tengah, atau bawah. */
+html{scroll-behavior:smooth;scrollbar-width:auto;scrollbar-color:var(--primary) var(--bg-alt)}
+html::-webkit-scrollbar{width:14px;height:14px}
+html::-webkit-scrollbar-track{background:var(--bg-alt);border-left:1px solid var(--border)}
+html::-webkit-scrollbar-thumb{background:var(--primary);border:3px solid var(--bg-alt);border-radius:999px;min-height:44px}
+html::-webkit-scrollbar-thumb:hover{background:var(--primary2)}
+html::-webkit-scrollbar-thumb:active{background:var(--primary2)}
