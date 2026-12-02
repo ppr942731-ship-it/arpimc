@@ -14,6 +14,7 @@
 <header class="site-header">
  <a class="brand" href="/skin" aria-label="ArpiMC Zone"><img src="https://arpihost.lovable.app/f/swmdg9pc.png" alt="Logo ArpiMC Zone" onerror="this.src='/icons/icon.svg'"><span>ArpiMC Zone</span></a>
  <div class="header-actions">
+  <button class="language-button" id="languageToggle" type="button" aria-label="Ganti bahasa">EN</button>
   <a class="download-zone" id="downloadZone" href="/" aria-label="Unduh ArpiMC Zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 16v4h16v-4"/></svg><span>Unduh ArpiMC Zone</span></a>
   <button class="icon-button" id="themeOpen" aria-label="Buka menu tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  </div>
@@ -30,7 +31,7 @@
  <div class="detail-layout" id="detailLayout"><div class="preview-frame-wrap" id="previewWrap"><iframe id="previewFrame" class="hidden" title="Pratinjau konten" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen loading="eager"></iframe><img id="previewImage" class="preview-image hidden" alt="Pratinjau konten" decoding="async" fetchpriority="high"><div class="gallery-controls hidden" id="galleryControls" aria-label="Kontrol galeri"><button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Foto sebelumnya">‹</button><span class="gallery-counter" id="galleryCounter">1 / 1</span><button type="button" class="gallery-arrow" id="galleryNext" aria-label="Foto berikutnya">›</button></div><div class="gallery-thumbs hidden" id="galleryThumbs" aria-label="Pilih foto galeri"></div></div><div class="detail-info" id="detailInfo"><h1 id="detailTitle"></h1><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><div class="detail-actions" id="detailActions"></div></div></div>
 </section>
 <section id="infoView" class="hidden">
- <div class="page-heading"><p class="eyebrow">PUSAT INFORMASI</p><h1>Info ArpiMC Zone</h1><p>Panduan penggunaan website dan informasi tentang komunitas ArpiMC.</p></div>
+ <div class="page-heading"><p class="eyebrow" id="infoEyebrow">PUSAT INFORMASI</p><h1 id="infoTitle">Info ArpiMC Zone</h1><p id="infoDescription">Panduan penggunaan website dan informasi tentang komunitas ArpiMC.</p></div>
  <div class="info-tabs" role="tablist" aria-label="Menu informasi">
   <button class="info-tab active" id="infoTabTutorial" type="button" role="tab" aria-selected="true" aria-controls="infoTutorial" data-info-tab="tutorial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 6h13M8 9h8M8 13h6"/></svg><span>Tutorial</span></button>
   <button class="info-tab" id="infoTabAbout" type="button" role="tab" aria-selected="false" aria-controls="infoAbout" data-info-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About ArpiMC</span></button>
