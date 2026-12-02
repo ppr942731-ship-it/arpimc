@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "nama": "Tic-Tac-Toe",
+    "deskripsi": "Play tic-tac-toe with your friends",
+    "link": "https://tic-tac-toe-arpi.vercel.app/",
+    "tipe": "games",
+    "tanggal_upload": "25 Okt 2026",
+    "jenis": "game"
+  },
+  {
+    "id": 2,
+    "nama": "Minecraft Quiz Mob",
+    "deskripsi": "Guess how much you know about Minecraft mobs",
+    "link": "https://arpihost2.lovable.app/kuis-mc-mob/",
+    "tipe": "games",
+    "tanggal_upload": "26 Okt 2026",
+    "jenis": "game"
+  },
+  {
+    "id": 3,
+    "nama": "Minecraft Quiz Item",
+    "deskripsi": "Guess how much you know about Minecraft items",
+    "link": "https://arpihost2.lovable.app/kuis-mc-item/",
+    "tipe": "games",
+    "tanggal_upload": "26 Okt 2026",
+    "jenis": "game"
+  },
+  {
+    "id": 4,
+    "nama": "Avatar Maker MC",
+    "deskripsi": "Create an avatar from your skin; opening it in a new tab is recommended",
+    "link": "https://mcskins.top/avatar-maker",
+    "tipe": "tools",
+    "tanggal_upload": "27 Okt 2026",
+    "jenis": "tools"
+  },
+  {
+    "id": 5,
+    "nama": "Build Tutorial",
+    "deskripsi": "Get Minecraft building tutorials here",
+    "link": "https://builditapp.com/",
+    "tipe": "tools",
+    "tanggal_upload": "28 Okt 2026",
+    "jenis": "tools"
+  },
+  {
+    "id": 6,
+    "nama": "Puzzle Image",
+    "deskripsi": "Put your picture together",
+    "link": "https://hostxy.cloud/arpimc/puzzle-image/",
+    "tipe": "games",
+    "tanggal_upload": "14 Nov 2026",
+    "jenis": "game"
+  },
+  {
+    "id": 7,
+    "nama": "Nonton TV",
+    "deskripsi": "Watch Indosiar TV; opening it in a new tab is recommended",
+    "link": "https://m.vidio.com/live/205-indosiar",
+    "tipe": "tools",
+    "tanggal_upload": "15 Nov 2026",
+    "jenis": "tools"
+  },
+  {
+    "id": 8,
+    "nama": "Anya Quest",
+    "deskripsi": "Answer the quests and give it a try",
+    "link": "https://anya-quest-lmdp.vercel.app",
+    "tipe": "games",
+    "tanggal_upload": "16 Nov 2026",
+    "jenis": "game"
+  }
+]

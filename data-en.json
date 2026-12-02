@@ -1,0 +1,31 @@
+{
+  "saluran": [
+    {"nama":"ArpiMC Skin","link":"https://whatsapp.com/channel/0029Vb7r7gM8V0txIEvMQ01R"},
+    {"nama":"ArpiMC Add-on","link":"https://whatsapp.com/channel/0029Vb77ZvbAojYrfMN7C322"},
+    {"nama":"VIP Requests","link":"https://whatsapp.com/channel/0029Vb8Php13GJP6okh8ZI0f"},
+    {"nama":"Apin Codex Team","link":"https://whatsapp.com/channel/0029VbDCiMWG8l5I6znJLX1R"}
+  ],
+  "sosmed": [
+    {"nama":"TikTok","link":"https://tiktok.com/@apinnmc"},
+    {"nama":"Telegram","link":"https://t.me/ArpiMC1"}
+  ],
+  "website": [
+    {"nama":"Linktree","link":"https://linktr.ee/marple.v2"},
+    {"nama":"Prompt Maker","link":"https://arpimc-gen-v4.vercel.app"},
+    {"nama":"All Game Top-Up","link":"https://saweria.co/arpimc/toko-top-up"}
+  ],
+  "dukungan": [
+    {"nama":"Support via Saweria","link":"https://saweria.co/arpimc"},
+    {"nama":"Support via Sociabuzz","link":"https://sociabuzz.com/arpi_mc/tribe"}
+  ],
+  "unduh_arpimc_zone":{"nama":"Install ArpiMC Zone","link":"/","mode":"pwa-install","keterangan":"Install ArpiMC Zone on your device's home screen."},
+  "about":{"title":"ArpiMC Zone","tagline":"Explore Minecraft skins, add-ons, games, and tools all in one place.","description":"ArpiMC Zone is a community website managed under the ArpiMC identity. It brings together a variety of Minecraft content so visitors can discover collections, view previews, download available files, and open games or tools more conveniently.","focus":["Minecraft Skins","Add-ons & Resource Packs","Featured Games","Support Tools"],"content":"In the Skins section, visitors can browse collections by category and view image previews before downloading. The Add-ons section features add-ons, packs, shaders, and UIs with landscape images and detail pages. The Games section contains games that can be opened in the page player; the Tools category has a separate page at /tools. Each supported item can also be shared via WhatsApp using the item's page link.","policy":"ArpiMC Zone strives to provide clear navigation and include the available information for each item. Files, download links, version compatibility, and external services are managed by their respective sources and may change at any time. Check the item details before installing or using a file.","disclaimer":"ArpiMC Zone is an independent community project. This site is not affiliated with, sponsored by, or officially endorsed by Mojang Studios or Microsoft. Minecraft is a trademark of its owner."},
+  "tutorial":[
+    {"title":"Browsing the skin collection","text":"Open the Skin menu and select the Male, Female, PVP, Skin Template, or Skin Pack category. Tap an image or the Preview button to view details. Use Download on a card if you want to get the file without opening the detail page."},
+    {"title":"Viewing and downloading add-ons","text":"Open the Add-on menu, select an available category, then use Preview to view the add-on image in landscape format. The Download button is available directly on the card and on the detail page."},
+    {"title":"Playing games and opening tools","text":"Open the Game menu to browse games. Filter by All, Game, Tools, Fun, or Other. The Play button opens the game page. Tools can also be opened at /tools."},
+    {"title":"Sharing content","text":"Tap Share on a card or Send via WhatsApp on the detail page. The prepared message includes a link to the item's page so the recipient can open the same content."},
+    {"title":"Installing ArpiMC Zone","text":"Use the Install ArpiMC Zone button at the top. If your browser supports installation, follow the prompt that appears. If not, open the browser menu and select Add to Home screen. PWA installation requires an HTTPS connection."}
+  ],
+  "popup":{"enabled":true,"type":"link","title":"Follow the ArpiMC Zone update channel","text":"Follow the channel to get ArpiMC Zone updates 👇","image":"https://arpihost.lovable.app/f/swmdg9pc.png","link":"https://whatsapp.com/channel/0029VbEJrxXIHphF6AX1ks1Y","buttonText":"Join the channel for ArpiMC Zone updates"}
+}
