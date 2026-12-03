@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>404 | ArpiMC Zone</title>
 <meta name="description" content="Halaman yang kamu cari tidak ditemukan di ArpiMC Zone.">
-<link rel="icon" href="https://arpihost.lovable.app/f/swmdg9pc.png">
+<link rel="icon" href="/icon-arpimc-zone.png">
 <style>
 :root{--bg:#f0f7ff;--surface:#fff;--text:#1a1a2e;--muted:#64748b;--primary:#06f;--line:#cfe1ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 20% 15%,#dbeafe 0 16%,transparent 38%),radial-gradient(circle at 85% 80%,#bfdbfe 0 10%,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
@@ -12,7 +12,7 @@
 @media(max-width:620px){.card{grid-template-columns:1fr;gap:14px;padding:25px;text-align:center}.brand{justify-content:center}.content p{margin-inline:auto}.actions{justify-content:center}.code{font-size:100px}}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2823010cfef49e9b6b122f5ff9ea46a"}'></script><!-- End Cloudflare Web Analytics --></head>
-<body><main class="scene"><i class="block"></i><i class="block"></i><i class="block"></i><i class="block"></i><section class="card"><div><div class="brand"><img src="https://arpihost.lovable.app/f/swmdg9pc.png" alt=""> ArpiMC Zone</div><div class="code" id="code">404</div></div><div class="content"><p class="eyebrow">AREA TIDAK DITEMUKAN</p><h1>Ups, portalnya meleset.</h1><p>Halaman ini mungkin dipindahkan, dihapus, atau alamatnya belum tepat. Tenang, koleksi ArpiMC Zone masih menunggu di portal utama.</p><div class="actions"><a class="primary" href="/skin">Jelajahi katalog</a><button class="secondary" id="back" type="button">Kembali</button></div><div class="hint" id="hint">Tekan tombol untuk kembali ke halaman sebelumnya.</div></div></section></main>
+<body><main class="scene"><i class="block"></i><i class="block"></i><i class="block"></i><i class="block"></i><section class="card"><div><div class="brand"><img src="/icon-arpimc-zone.png" alt=""> ArpiMC Zone</div><div class="code" id="code">404</div></div><div class="content"><p class="eyebrow">AREA TIDAK DITEMUKAN</p><h1>Ups, portalnya meleset.</h1><p>Halaman ini mungkin dipindahkan, dihapus, atau alamatnya belum tepat. Tenang, koleksi ArpiMC Zone masih menunggu di portal utama.</p><div class="actions"><a class="primary" href="/skin">Jelajahi katalog</a><button class="secondary" id="back" type="button">Kembali</button></div><div class="hint" id="hint">Tekan tombol untuk kembali ke halaman sebelumnya.</div></div></section></main>
 <script>
 const hints=['Portal belum menemukan koordinat halaman ini.','Sepertinya creeper menghapus alamatnya.','Chunk ini belum pernah di-generate.','Kita tersesat, tapi katalog masih aman.'];
 document.getElementById('hint').textContent=hints[Math.floor(Math.random()*hints.length)];document.getElementById('back').onclick=()=>{if(history.length>1)history.back();else location.href='/skin'};document.getElementById('code').onclick=e=>{e.currentTarget.animate([{transform:'rotate(0deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0deg)'}],{duration:420})};
