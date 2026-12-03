@@ -48,6 +48,15 @@
       ]
     },
     {
+      "source": "/share-meta/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/index.html",
       "headers": [
         {
@@ -67,6 +76,72 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|redditbot|Googlebot|BingPreview|Applebot).*"
+        }
+      ],
+      "destination": "/share-meta/root.html"
+    },
+    {
+      "source": "/skin",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|redditbot|Googlebot|BingPreview|Applebot).*"
+        }
+      ],
+      "destination": "/share-meta/skin.html"
+    },
+    {
+      "source": "/addon",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|redditbot|Googlebot|BingPreview|Applebot).*"
+        }
+      ],
+      "destination": "/share-meta/addon.html"
+    },
+    {
+      "source": "/game",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|redditbot|Googlebot|BingPreview|Applebot).*"
+        }
+      ],
+      "destination": "/share-meta/game.html"
+    },
+    {
+      "source": "/tools",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|redditbot|Googlebot|BingPreview|Applebot).*"
+        }
+      ],
+      "destination": "/share-meta/tools.html"
+    },
+    {
+      "source": "/info",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|redditbot|Googlebot|BingPreview|Applebot).*"
+        }
+      ],
+      "destination": "/share-meta/info.html"
+    },
     {
       "source": "/panel-owner",
       "destination": "/api/owner/page"
