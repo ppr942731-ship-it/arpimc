@@ -2693,5 +2693,29 @@
     "versi": "1.26+",
     "ukuran": "32.88 kb",
     "tanggal_upload": "1 Des 2026"
+  },
+  {
+    "id": 246,
+    "nama": "simple season",
+    "kategori": "pack",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-03-9c0344c7-a514-480f-80f1-5f2d73fde1a2.jpg",
+    "link_download": "https://www.mediafire.com/file/a3k3v5cr2tpez9j/Simple+Seasons+(resources).mcpack/file",
+    "deskripsi": "Simple Seasons adalah resource pack yang menghadirkan perubahan musim ke Minecraft, memberikan suasana baru pada duniamu. Nikmati pengalaman visual yang berbeda saat lingkungan berubah mengikuti musim!",
+    "deskripsi_en": "Simple Seasons is a resource pack that brings seasonal changes to Minecraft, adding a fresh atmosphere to your world. Enjoy a different visual experience as the environment changes with the seasons!",
+    "versi": "1.26+",
+    "ukuran": "3.06 mb",
+    "tanggal_upload": "3 Des 2026"
+  },
+  {
+    "id": 247,
+    "nama": "Playerstats hud",
+    "kategori": "pack",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-03-68c63382-e663-4ffb-91d1-42841e25d997.jpg",
+    "link_download": "https://www.mediafire.com/file/grs35jfmk5ex0oa/PlayerStats+HUD+–+RPG+Inspired+UI_v1.2.4.mcpack/file",
+    "deskripsi": "PlayerStats HUD – RPG Inspired UI adalah resource pack Minecraft yang menghadirkan tampilan antarmuka bergaya RPG. Pack ini meningkatkan tampilan HUD dengan informasi statistik pemain, sehingga pengalaman bermain Minecraft terasa lebih seperti game RPG.",
+    "deskripsi_en": "PlayerStats HUD – RPG Inspired UI is a Minecraft resource pack that adds an RPG-style interface to your gameplay. It enhances the HUD with a player statistics display, giving your Minecraft experience a more immersive RPG feel.",
+    "versi": "1.26+",
+    "ukuran": "141.97 kb",
+    "tanggal_upload": "3 Des 2026"
   }
 ]
