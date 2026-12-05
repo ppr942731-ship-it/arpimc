@@ -154,15 +154,15 @@ document.addEventListener('click',e=>{const tab=e.target.closest('[data-info-tab
 function setupDownloadButton(){const cfg=state.siteData.unduh_arpimc_zone||{nama:'Unduh ArpiMC Zone',link:'/'};const a=$('#downloadZone');a.textContent='';a.href=cfg.link||'/';a.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 16v4h16v-4"/></svg><span>${esc(state.lang==='en'?t('download'):(cfg.nama||'Unduh ArpiMC Zone'))}</span>`);if(a.dataset.bound==='1')return;a.dataset.bound='1';a.addEventListener('click',async e=>{if(cfg.mode!=='pwa-install')return;e.preventDefault();if(state.installPrompt){state.installPrompt.prompt();const choice=await state.installPrompt.userChoice;state.installPrompt=null;if(choice?.outcome==='accepted')toast('ArpiMC Zone sedang dipasang.');return}toast('Untuk memasang, buka menu browser lalu pilih Tambahkan ke layar utama.');})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e});window.addEventListener('appinstalled',()=>toast('ArpiMC Zone berhasil dipasang.'));
 function setupLiquidNav(){
- const nav=document.querySelector('.bottom-nav');if(!nav||nav.dataset.liquidBound==='1')return;nav.dataset.liquidBound='1';
- let timer=null,startX=0,startOffset=0,dragging=false,suppressClick=false;
+ const nav=document.querySelector('.bottom-nav'),handle=nav?.querySelector('.liquid-nav-drag-handle');if(!nav||!handle||nav.dataset.liquidBound==='1')return;nav.dataset.liquidBound='1';
+ let timer=null,startX=0,startOffset=0,dragging=false;
  const currentOffset=()=>Number.parseFloat(getComputedStyle(nav).getPropertyValue('--liquid-nav-x'))||0;
  const bounds=()=>{const style=getComputedStyle(nav),baseLeft=Number.parseFloat(style.left)||12,width=nav.getBoundingClientRect().width;return{min:12-baseLeft,max:Math.max(12-baseLeft,window.innerWidth-12-baseLeft-width)}};
  const stopPress=()=>{if(timer){clearTimeout(timer);timer=null}};
- nav.addEventListener('pointerdown',event=>{if(document.documentElement.dataset.theme!=='liquid'||event.button>0)return;startX=event.clientX;startOffset=currentOffset();dragging=false;stopPress();try{nav.setPointerCapture(event.pointerId)}catch{}timer=setTimeout(()=>{dragging=true;nav.classList.add('liquid-dragging')},450)});
- nav.addEventListener('pointermove',event=>{if(!dragging){if(Math.abs(event.clientX-startX)>10)stopPress();return}event.preventDefault();const b=bounds();const next=Math.min(b.max,Math.max(b.min,startOffset+event.clientX-startX));nav.style.setProperty('--liquid-nav-x',`${next}px`)});
- const finish=event=>{stopPress();if(dragging){suppressClick=true;nav.classList.remove('liquid-dragging');try{nav.releasePointerCapture(event.pointerId)}catch{}setTimeout(()=>{suppressClick=false},400)}dragging=false};
- nav.addEventListener('pointerup',finish);nav.addEventListener('pointercancel',finish);nav.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true);
+ handle.addEventListener('pointerdown',event=>{if(document.documentElement.dataset.theme!=='liquid'||event.button>0)return;startX=event.clientX;startOffset=currentOffset();dragging=false;stopPress();try{handle.setPointerCapture(event.pointerId)}catch{}timer=setTimeout(()=>{dragging=true;nav.classList.add('liquid-dragging')},450)});
+ handle.addEventListener('pointermove',event=>{if(!dragging&&Math.abs(event.clientX-startX)>8){dragging=true;stopPress();nav.classList.add('liquid-dragging')}if(!dragging)return;event.preventDefault();const b=bounds();const next=Math.min(b.max,Math.max(b.min,startOffset+event.clientX-startX));nav.style.setProperty('--liquid-nav-x',`${next}px`)});
+ const finish=event=>{stopPress();if(dragging){nav.classList.remove('liquid-dragging');try{handle.releasePointerCapture(event.pointerId)}catch{}}dragging=false};
+ handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
  window.addEventListener('resize',()=>{if(document.documentElement.dataset.theme!=='liquid')return;const b=bounds(),next=Math.min(b.max,Math.max(b.min,currentOffset()));nav.style.setProperty('--liquid-nav-x',`${next}px`)});
 }
 setupLiquidNav();
@@ -172,7 +172,7 @@ function setupLiquidScroller(){
   let timer=null,startX=0,startScroll=0,dragging=false,suppressClick=false;
   const stop=()=>{if(timer){clearTimeout(timer);timer=null}};
   row.addEventListener('pointerdown',event=>{if(document.documentElement.dataset.theme!=='liquid'||event.button>0)return;startX=event.clientX;startScroll=row.scrollLeft;dragging=false;stop();try{row.setPointerCapture(event.pointerId)}catch{}timer=setTimeout(()=>{dragging=true;row.classList.add('liquid-dragging')},450)});
-  row.addEventListener('pointermove',event=>{if(!dragging){if(Math.abs(event.clientX-startX)>10)stop();return}event.preventDefault();row.scrollLeft=startScroll-(event.clientX-startX)});
+  row.addEventListener('pointermove',event=>{if(!dragging&&Math.abs(event.clientX-startX)>8){dragging=true;stop();row.classList.add('liquid-dragging')}if(!dragging)return;event.preventDefault();row.scrollLeft=startScroll-(event.clientX-startX)});
   const finish=event=>{stop();if(dragging){suppressClick=true;row.classList.remove('liquid-dragging');try{row.releasePointerCapture(event.pointerId)}catch{}setTimeout(()=>{suppressClick=false},400)}dragging=false};
   row.addEventListener('pointerup',finish);row.addEventListener('pointercancel',finish);row.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true);
  });
