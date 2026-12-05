@@ -172,7 +172,7 @@ html::-webkit-scrollbar-thumb:active{background:var(--primary2)}
 [data-theme="liquid"] .tutorial-mark{background:#fff;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 
 /* Liquid Glass navigation follows the reference: the navbar stays fixed, only the active pill slides. */
-[data-theme="liquid"] .bottom-nav{transform:none!important;cursor:default;touch-action:auto}
+[data-theme="liquid"] .bottom-nav{transform:none!important;cursor:default;touch-action:pan-y}
 [data-theme="liquid"] .liquid-nav-pill{position:absolute;z-index:1;top:6px;bottom:6px;left:6px;width:0;background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 20px rgba(255,255,255,.2);pointer-events:none;transition:left .4s cubic-bezier(.34,1.56,.64,1),width .25s ease}
 [data-theme="liquid"] .nav-item{position:relative;z-index:2;background:transparent!important;color:#aaa;transition:color .25s ease}
 [data-theme="liquid"] .nav-item.active{color:#111;box-shadow:none}
