@@ -159,13 +159,25 @@ function setupLiquidNav(){
  const currentOffset=()=>Number.parseFloat(getComputedStyle(nav).getPropertyValue('--liquid-nav-x'))||0;
  const bounds=()=>{const style=getComputedStyle(nav),baseLeft=Number.parseFloat(style.left)||12,width=nav.getBoundingClientRect().width;return{min:12-baseLeft,max:Math.max(12-baseLeft,window.innerWidth-12-baseLeft-width)}};
  const stopPress=()=>{if(timer){clearTimeout(timer);timer=null}};
- nav.addEventListener('pointerdown',event=>{if(document.documentElement.dataset.theme!=='liquid'||event.button>0)return;startX=event.clientX;startOffset=currentOffset();dragging=false;stopPress();timer=setTimeout(()=>{dragging=true;nav.classList.add('liquid-dragging');try{nav.setPointerCapture(event.pointerId)}catch{}},450)});
+ nav.addEventListener('pointerdown',event=>{if(document.documentElement.dataset.theme!=='liquid'||event.button>0)return;startX=event.clientX;startOffset=currentOffset();dragging=false;stopPress();try{nav.setPointerCapture(event.pointerId)}catch{}timer=setTimeout(()=>{dragging=true;nav.classList.add('liquid-dragging')},450)});
  nav.addEventListener('pointermove',event=>{if(!dragging){if(Math.abs(event.clientX-startX)>10)stopPress();return}event.preventDefault();const b=bounds();const next=Math.min(b.max,Math.max(b.min,startOffset+event.clientX-startX));nav.style.setProperty('--liquid-nav-x',`${next}px`)});
  const finish=event=>{stopPress();if(dragging){suppressClick=true;nav.classList.remove('liquid-dragging');try{nav.releasePointerCapture(event.pointerId)}catch{}setTimeout(()=>{suppressClick=false},400)}dragging=false};
  nav.addEventListener('pointerup',finish);nav.addEventListener('pointercancel',finish);nav.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true);
  window.addEventListener('resize',()=>{if(document.documentElement.dataset.theme!=='liquid')return;const b=bounds(),next=Math.min(b.max,Math.max(b.min,currentOffset()));nav.style.setProperty('--liquid-nav-x',`${next}px`)});
 }
 setupLiquidNav();
+function setupLiquidScroller(){
+ document.querySelectorAll('.filter-row').forEach(row=>{
+  if(row.dataset.liquidBound==='1')return;row.dataset.liquidBound='1';
+  let timer=null,startX=0,startScroll=0,dragging=false,suppressClick=false;
+  const stop=()=>{if(timer){clearTimeout(timer);timer=null}};
+  row.addEventListener('pointerdown',event=>{if(document.documentElement.dataset.theme!=='liquid'||event.button>0)return;startX=event.clientX;startScroll=row.scrollLeft;dragging=false;stop();try{row.setPointerCapture(event.pointerId)}catch{}timer=setTimeout(()=>{dragging=true;row.classList.add('liquid-dragging')},450)});
+  row.addEventListener('pointermove',event=>{if(!dragging){if(Math.abs(event.clientX-startX)>10)stop();return}event.preventDefault();row.scrollLeft=startScroll-(event.clientX-startX)});
+  const finish=event=>{stop();if(dragging){suppressClick=true;row.classList.remove('liquid-dragging');try{row.releasePointerCapture(event.pointerId)}catch{}setTimeout(()=>{suppressClick=false},400)}dragging=false};
+  row.addEventListener('pointerup',finish);row.addEventListener('pointercancel',finish);row.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true);
+ });
+}
+setupLiquidScroller();
 document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate(a.getAttribute('href'))}));const searchInput=$('#catalogSearch'),clearSearch=$('#clearCatalogSearch');searchInput?.addEventListener('input',e=>{state.catalogSearch=e.target.value;renderListing(state.route)});document.querySelector('#catalogSort')?.addEventListener('change',e=>{const value=e.target.value;if(!['default','newest','random'].includes(value))return;state.catalogSort=value;localStorage.setItem(CATALOG_SORT_KEY,value);if(state.catalogSort==='random'){state.catalogRandomSeed=Math.random();localStorage.setItem(CATALOG_SEED_KEY,String(state.catalogRandomSeed))}renderListing(state.route)});clearSearch?.addEventListener('click',()=>{state.catalogSearch='';if(searchInput)searchInput.value='';renderListing(state.route)});window.addEventListener('popstate',renderRoute);
 const COSLO_KEY='arpimc-coslo-settings',COSLO_DB='arpimc-coslo-media',COSLO_STORE='background';
 let cosloDbPromise=null,cosloObjectUrl='',cosloApplyVersion=0;

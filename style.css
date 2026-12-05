@@ -150,3 +150,16 @@ html::-webkit-scrollbar-thumb:active{background:var(--primary2)}
 [data-theme="liquid"] .nav-item.active{color:#111;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 20px rgba(255,255,255,.2)}
 [data-theme="liquid"] .card-download,[data-theme="liquid"] .action-button.secondary{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.12)}
 [data-theme="liquid"] .action-button,[data-theme="liquid"] .download-zone{background:#fff;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+
+/* Liquid Glass contrast and low-lag interaction fixes; other themes are untouched */
+[data-theme="liquid"] .card-button{background:#fff;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+[data-theme="liquid"] .card-button.card-download,[data-theme="liquid"] .card-button.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+[data-theme="liquid"] .card-share{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}
+[data-theme="liquid"] .info-icon{background:#fff;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+[data-theme="liquid"] .info-arrow,[data-theme="liquid"] .info-link strong{color:#fff}
+[data-theme="liquid"] .filter-row{touch-action:none;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain}
+[data-theme="liquid"] .filter-row::-webkit-scrollbar{display:none}
+[data-theme="liquid"] .filter-row.liquid-dragging{cursor:grabbing}
+[data-theme="liquid"] .bottom-nav{will-change:transform}
+[data-theme="liquid"] .content-card:hover{transform:none;box-shadow:none}
+@media(max-width:700px){[data-theme="liquid"] body{background-attachment:scroll}[data-theme="liquid"] .site-header,[data-theme="liquid"] .bottom-nav{backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}[data-theme="liquid"] .content-card,[data-theme="liquid"] .detail-info,[data-theme="liquid"] .stat-card,[data-theme="liquid"] .info-card,[data-theme="liquid"] .tutorial-intro,[data-theme="liquid"] .about-hero,[data-theme="liquid"] .about-story{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}}
