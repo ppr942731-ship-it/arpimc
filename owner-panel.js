@@ -98,6 +98,7 @@
     });
     el.querySelector('[data-owner-logout]').addEventListener('click', logoutAndExit);
   }
-  const logo = document.querySelector('.brand'); let clicks = 0; let timer; logo?.addEventListener('click', event => { event.preventDefault(); clicks += 1; clearTimeout(timer); if (clicks >= 3) { clicks = 0; openCalculator(); return; } timer = setTimeout(() => { clicks = 0; location.href = '/skin'; }, 550); });
+  window.__arpimcOpenCalculator = openCalculator;
+  if (!window.__arpimcOwnerEntryActive) { const logo = document.querySelector('.brand'); let clicks = 0; let timer; logo?.addEventListener('click', event => { event.preventDefault(); clicks += 1; clearTimeout(timer); if (clicks >= 3) { clicks = 0; openCalculator(); return; } timer = setTimeout(() => { clicks = 0; location.href = '/skin'; }, 550); }); }
   if (location.pathname === '/panel-owner') window.addEventListener('load', () => openPanel());
 })();
