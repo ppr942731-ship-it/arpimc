@@ -2,265 +2,43 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>ArpiMC JSON Generator V5</title>
+<meta name="theme-color" content="#101827"><title>ArpiMC JSON Generator V5</title>
 <style>
-:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#182235;background:#eef2f7}
-*{box-sizing:border-box}body{margin:0;padding:18px}.app{max-width:1120px;margin:auto}
-header{background:#101827;color:#fff;padding:23px;border-radius:18px}
-header h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#c4ccda;font-size:14px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.pill{font-size:11px;padding:6px 9px;border-radius:20px;background:#24354d;color:#dce9ff}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-button,.file-label{border:0;border-radius:10px;padding:11px 14px;background:#e2e8f0;color:#172033;font:600 13px inherit;cursor:pointer}
-button{font:600 13px system-ui}.tabs button.active,.primary{background:#2563eb;color:#fff}
-button:disabled{opacity:.45;cursor:not-allowed}.panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:17px;margin-top:13px;box-shadow:0 7px 25px #10213b08}
-h2{font-size:17px;margin:0 0 13px}h3{font-size:15px;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
-label{display:block;font-size:12px;font-weight:700;margin:11px 0 6px;color:#39465a}
-input,textarea,select{width:100%;padding:11px;border:1px solid #d5deea;border-radius:9px;background:#fff;color:#172033;font:14px system-ui;min-width:0}
-textarea{min-height:76px;resize:vertical}.wide{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.file-label{display:inline-flex;align-items:center;gap:7px;background:#e2e8f0}
-.file-label input{display:none}
-.note,.status{font-size:12px;color:#66748a;line-height:1.5;margin-top:9px}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stat{background:#f1f5f9;border-radius:10px;padding:9px 12px;font-size:12px;color:#475569}
-.list{display:grid;gap:8px}.entry{border:1px solid #e3e9f1;border-radius:12px;padding:11px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
-.entry strong{display:block;font-size:13px;overflow-wrap:anywhere}.entry small{display:block;color:#64748b;margin-top:4px}
-.entry-actions{display:flex;gap:6px}.entry-actions button{padding:8px 10px}
-.danger{background:#fee2e2;color:#991b1b}.muted{background:#f1f5f9;color:#475569}
-pre{background:#101827;color:#dce8f8;padding:13px;border-radius:10px;overflow:auto;max-height:320px;font-size:12px}
-.hidden{display:none!important}.preview-img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#e2e8f0}
-@media(max-width:650px){body{padding:10px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.entry{grid-template-columns:1fr}.entry-actions button{flex:1}.panel{padding:13px}header{padding:18px}}
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#182235;background:#eef2f7}*{box-sizing:border-box}body{margin:0;padding:18px}.app{max-width:1120px;margin:auto}header{background:#101827;color:#fff;padding:23px;border-radius:18px}header h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#c4ccda;font-size:14px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{font-size:11px;padding:6px 9px;border-radius:20px;background:#24354d;color:#dce9ff}.tabs,.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,.subtabs button,button,.file-label{border:0;border-radius:10px;padding:11px 14px;background:#e2e8f0;color:#172033;font:600 13px inherit;cursor:pointer}.tabs button.active,.subtabs button.active,.primary{background:#2563eb;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}.panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:17px;margin-top:13px;box-shadow:0 7px 25px #10213b08}h2{font-size:17px;margin:0 0 13px}h3{font-size:15px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}label{display:block;font-size:12px;font-weight:700;margin:11px 0 6px;color:#39465a}input,textarea,select{width:100%;padding:11px;border:1px solid #d5deea;border-radius:9px;background:#fff;color:#172033;font:14px system-ui;min-width:0}textarea{min-height:88px;resize:vertical}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}.file-label{display:inline-flex;align-items:center;gap:7px;background:#e2e8f0}.file-label input{display:none}.note,.status{font-size:12px;color:#66748a;line-height:1.5;margin-top:9px}.mapping{background:#f8fafc;margin:0 0 12px;padding:12px;box-shadow:none}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stat{background:#f1f5f9;border-radius:10px;padding:9px 12px;font-size:12px;color:#475569}.list{display:grid;gap:8px}.entry{border:1px solid #e3e9f1;border-radius:12px;padding:11px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.entry strong{display:block;font-size:13px;overflow-wrap:anywhere}.entry small{display:block;color:#64748b;margin-top:4px}.entry-actions{display:flex;gap:6px}.entry-actions button{padding:8px 10px}.danger{background:#fee2e2;color:#991b1b}.muted{background:#f1f5f9;color:#475569}pre{background:#101827;color:#dce8f8;padding:13px;border-radius:10px;overflow:auto;max-height:320px;font-size:12px;margin:0}.hidden{display:none!important}.gallery-box{border:1px dashed #cbd5e1;border-radius:10px;padding:10px;margin-top:10px}.gallery-toggle{display:flex;align-items:center;gap:8px;margin:0;color:#39465a}.gallery-toggle input{width:auto}.lang-panel{margin-top:12px}.lang-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.json-title{font-size:14px;font-weight:800}.json-preview{margin-top:10px}@media(max-width:650px){body{padding:10px}.grid{grid-template-columns:1fr}.entry{grid-template-columns:1fr}.entry-actions button{flex:1}.panel{padding:13px}header{padding:18px}}
 </style></head>
 <body><main class="app">
-<header><div class="topline"><div><h1>ArpiMC JSON Generator</h1><p>Generator lokal ArpiMC Zone · skin tetap, addon/game bilingual.</p></div><span class="pill">V5 · Local JSON</span></div></header>
-<nav class="tabs" id="tabs">
-<button data-tab="skin" class="active">skins.json</button>
-<button data-tab="addon">addons ID/EN</button>
-<button data-tab="games">games ID/EN</button>
-</nav>
+<header><div class="topline"><div><h1>ArpiMC JSON Generator</h1><p>Generator lokal ArpiMC Zone V5 · mapping kategori dan JSON bilingual.</p></div><span class="pill">V5 · Local JSON</span></div></header>
+<nav class="tabs" id="mainTabs"><button data-tab="skin" class="active">skins.json</button><button data-tab="addon">addons.json</button><button data-tab="games">games.json</button></nav>
 <section class="panel">
 <div class="topline"><h2 id="formTitle">Tambah Skin</h2><span class="pill" id="modePill">Mode tambah</span></div>
-<div class="panel" style="margin:0 0 12px;padding:12px;background:#f8fafc;box-shadow:none">
-<h3 style="margin:0 0 5px">Mapping Navbar</h3><p class="note" style="margin:0 0 8px">Pilih bagian navbar; nilai JSON kompatibel akan diisi otomatis.</p><div class="grid" style="align-items:end"><div><label for="categoryMap">Navbar</label><select id="categoryMap"></select></div><div><label>Nilai JSON</label><input id="mappingValue" readonly value="cowok"></div></div></div>
-<form id="editor">
-<div class="grid" id="fields"></div>
-<div class="actions"><button class="primary" type="submit" id="saveBtn">Simpan data</button><button type="button" id="cancelEdit" class="muted hidden">Batal edit</button><button type="button" id="clearForm" class="muted">Kosongkan form</button></div>
-</form>
+<div class="panel mapping"><h3>Mapping kategori</h3><p class="note" style="margin:0 0 8px">Pilih kategori. Nilai JSON akan otomatis mengikuti pilihan ini.</p><div class="grid" style="align-items:end"><div><label for="categoryMap">Kategori</label><select id="categoryMap"></select></div><div><label>Nilai JSON</label><input id="mappingValue" readonly value="cowok"></div></div></div>
+<form id="editor"><div class="grid" id="fields"></div><div class="actions"><button class="primary" type="submit">Simpan data</button><button type="button" id="cancelEdit" class="muted hidden">Batal edit</button><button type="button" id="clearForm" class="muted">Kosongkan form</button></div></form>
 <div class="note" id="schemaNote"></div>
 </section>
-<section class="panel">
-<div class="topline"><h2 id="listTitle">Data Skin</h2><span class="pill" id="countPill">0 item</span></div>
-<div class="stats" id="stats"></div>
-<div class="list" id="items"></div>
-<div class="actions">
-<button class="primary" id="downloadOne">Download JSON ID</button><button id="downloadEnglish">Download JSON EN</button>
-<button id="copyJson">Salin JSON</button>
-<label class="file-label">Impor JSON<input id="importFile" type="file" accept=".json,application/json"></label>
-<button id="downloadAll" class="muted">Download semua JSON ID/EN</button>
-<button id="restoreSeed" class="muted">Reset ke kosong</button>
-<button id="deleteAll" class="danger">Hapus semua data tab ini</button>
-</div>
-<p class="status" id="status">Perubahan tersimpan otomatis di penyimpanan browser ini. Addon/Game wajib mengisi deskripsi Indonesia dan Inggris. Galeri Skin/Addon default Off.</p>
-</section>
-<section class="panel"><h2>Preview JSON</h2><pre id="jsonPreview">[]</pre></section>
-<p class="note">Penyimpanan menggunakan LocalStorage pada browser/perangkat ini. Data awal selalu kosong (0 item). Generator ini dimulai kosong; data hanya tersimpan lokal di browser/perangkat ini. Impor akan mengganti data tab aktif. Ekspor addon/game menghasilkan pasangan file ID dan EN: addons.json + addons-en.json, games.json + games-en.json; skin tetap skins.json.</p>
+<section class="panel"><div class="topline"><h2 id="listTitle">Data Skin</h2><span class="pill" id="countPill">0 item</span></div><div class="stats" id="stats"></div><div class="list" id="items"></div><p class="status" id="status">Data tersimpan otomatis di browser ini.</p></section>
+<section class="panel"><div class="topline"><h2>JSON per bahasa</h2><span class="pill" id="languageHint">Indonesia</span></div><div class="subtabs" id="languageTabs"><button class="active" data-lang="id">Indonesia json</button><button data-lang="en">Inggris json</button></div><div class="lang-panel"><div class="lang-head"><div><div class="json-title" id="jsonTitle">Khusus Indonesia · skins.json</div><div class="note" id="jsonNote">Upload JSON Indonesia atau download hasilnya.</div></div><div class="actions"><button class="primary" id="downloadLang">Download JSON</button><button id="copyLang">Salin JSON</button><label class="file-label">Upload JSON<input id="importLang" type="file" accept=".json,application/json"></label></div></div><pre class="json-preview" id="jsonPreview">[]</pre></div><div class="actions"><button class="muted" id="downloadAll">Download semua JSON</button><button class="danger" id="deleteAll">Hapus semua data tab ini</button><button class="muted" id="resetData">Reset tab ke 0</button></div></section>
 </main>
 <script>
-const FILES={skin:'skins.json',addon:'addons.json',games:'games.json'};
-	const EN_FILES={addon:'addons-en.json',games:'games-en.json'};
-const LABELS={skin:'Skin',addon:'Addon',games:'Game & Tools'};
-const SEED={"skin":[],"addon":[],"games":[]}
-const STORE='arpimc-zone-json-generator-v5-bilingual-navbar-';
-let db={};
-for(const k of Object.keys(FILES)){
- try{const saved=localStorage.getItem(STORE+k);db[k]=saved===null?[]:JSON.parse(saved);if(!Array.isArray(db[k]))db[k]=[];}
- catch{db[k]=[];}
-}
-let active='skin', editingId=null;
-const CATEGORY_MAP={
- skin:[['Skin Cowok','cowok'],['Skin Cewek','cewek'],['Skin PVP','pvp'],['Template Skin','template'],['Skin Pack','pack'],['Skin Couple','couple'],['Skin Google','google'],['Lain-lain','lain-lain']],
- addon:[['Addon','addon'],['Pack','pack'],['Shader','shader'],['UI','ui'],['Horor','horor'],['Survival','survival'],['Maps','maps'],['Lain-lain','lain-lain']],
- games:[['Game','game'],['Tools','tools']]
-};
-
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slugify=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\|/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const todayLabel=()=>{const d=new Date();return `${d.getDate()} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()]} ${d.getFullYear()}`};
-function nextId(){return Math.max(0,...db[active].map(x=>Number(x.id)||0))+1}
-function galleryList(value){return String(value||'').split(/[\n,]+/).map(x=>x.trim()).filter(Boolean)}
-function schema(){
- if(active==='skin')return [
-  ['tag','Nama/tag skin','text',true,'Contoh: SKIN COWOK | CR ARPI'],
-  ['kategori','Navbar','select',true,CATEGORY_MAP.skin.map(x=>x[1])],
-  ['gambar','URL gambar','url',true,'https://...'],
-  ['link_download','URL download','url',true,'https://...'],
-  ['deskripsi','Deskripsi / credit','text',false,'Credit by ...'],
-  ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
-  ['galeri_mode','Galeri','select',true,['off','on']],
-  ['galeri_urls','URL galeri tambahan','textarea',false,'Satu URL per baris (opsional)...'],
- ];
- if(active==='addon')return [
-  ['nama','Nama addon/pack','text',true,'Contoh: BSL Y Shaders'],
-  ['kategori','Navbar','select',true,CATEGORY_MAP.addon.map(x=>x[1])],
-  ['gambar','URL gambar','url',true,'https://...'],
-  ['link_download','URL download','url',true,'https://...'],
-  ['deskripsi','Deskripsi Indonesia','textarea',true,'Deskripsi konten dalam bahasa Indonesia...'],
-  ['deskripsi_en','Description English','textarea',true,'Content description in English...'],
-  ['versi','Versi Minecraft','text',false,'1.26+'],
-  ['ukuran','Ukuran file','text',false,'9,53 mb'],
-  ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
-  ['galeri_mode','Galeri','select',true,['off','on']],
-  ['galeri_urls','URL galeri tambahan','textarea',false,'Satu URL per baris (opsional)...']
- ];
- return [
-  ['nama','Nama game/tools','text',true,'Contoh: Minecraft Quiz'],
-  ['deskripsi','Deskripsi Indonesia','textarea',true,'Deskripsi singkat dalam bahasa Indonesia...'],
-  ['deskripsi_en','Description English','textarea',true,'Short description in English...'],
-  ['link','URL tujuan','url',true,'https://...'],
-  ['tipe','Navbar','select',true,['games','tools']],
-  ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
-  ['jenis','Jenis item','select',true,['game','tools']]
- ];
-}
-function fieldHTML(f){
- const [key,label,type,required,opts]=f;const val=type==='select'?opts[0]:'';
- if(type==='select')return `<div><label>${label}${required?' *':''}</label><select name="${key}" ${required?'required':''}>${opts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></div>`;
- if(type==='textarea')return `<div class="wide"><label>${label}${required?' *':''}</label><textarea name="${key}" placeholder="${esc(opts||'')}" ${required?'required':''}></textarea></div>`;
- return `<div><label>${label}${required?' *':''}</label><input name="${key}" type="${type}" placeholder="${esc(opts||'')}" ${required?'required':''}></div>`;
-}
-function render(){
- const map=$('categoryMap');map.innerHTML=(CATEGORY_MAP[active]||[]).map(([label,value])=>`<option value="${esc(value)}">${esc(label)}</option>`).join('');
- const catKey=active==='skin'||active==='addon'?'kategori':'jenis';
- const mapField=schema().find(f=>f[0]===catKey);
- if(mapField){map.disabled=false;}else{map.disabled=true;}
- document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===active));
- $('formTitle').textContent=(editingId===null?'Tambah ':'Edit ')+LABELS[active];
- $('modePill').textContent=editingId===null?'Mode tambah':'Mode edit · ID '+editingId;
- $('fields').innerHTML=schema().map(fieldHTML).join('');
- const dateInput=$('editor').elements.namedItem('tanggal_upload');if(dateInput && !dateInput.value)dateInput.value=todayLabel();
- const categoryControl=$('editor').elements.namedItem(active==='skin'||active==='addon'?'kategori':'jenis');
- if(categoryControl && $('categoryMap').options.length){
-   const preferred=active==='games'?'game':$('categoryMap').value;
-   if([...$('categoryMap').options].some(o=>o.value===categoryControl.value))$('categoryMap').value=categoryControl.value;
-   else $('categoryMap').value=preferred;
-   categoryControl.value=$('categoryMap').value;
- }
- $('mappingValue').value=$('categoryMap').value||'—';
- $('schemaNote').textContent=active==='skin'?'Struktur output: id, slug, tag, kategori, gambar, link_download, deskripsi, tanggal_upload, galeri opsional. Label form memakai Navbar.':active==='addon'?'Struktur internal: id, nama, kategori, gambar, link_download, deskripsi, deskripsi_en, versi, ukuran, tanggal_upload, galeri opsional. Download dipisah menjadi addons.json dan addons-en.json.':'Struktur internal: id, nama, deskripsi, deskripsi_en, link, tipe, tanggal_upload, jenis. Download dipisah menjadi games.json dan games-en.json.';
- $('listTitle').textContent=(active==='skin'?FILES[active]:FILES[active]+' + '+EN_FILES[active])+' · '+LABELS[active];
- $('countPill').textContent=db[active].length+' item';
- const cats=[...new Set(db[active].map(x=>x.kategori||x.jenis||x.tipe).filter(Boolean))];
- $('stats').innerHTML=`<span class="stat">${db[active].length} data tersimpan</span><span class="stat">${cats.length} navbar/jenis</span><span class="stat">ID berikutnya: ${nextId()}</span>`;
- $('items').innerHTML=db[active].map(x=>{
- const title=x.tag||x.nama||'Tanpa nama',sub=[x.kategori||x.jenis||x.tipe,x.tanggal_upload,'ID '+x.id].filter(Boolean).join(' · ');
- return `<div class="entry"><div><strong>${esc(title)}</strong><small>${esc(sub)}</small></div><div class="entry-actions"><button class="muted" data-edit="${esc(x.id)}">Edit</button><button class="danger" data-remove="${esc(x.id)}">Hapus</button></div></div>`;
- }).join('')||'<p class="note">Belum ada data pada tab ini.</p>';
- document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editItem(b.dataset.edit));
- document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeItem(b.dataset.remove));
- $('jsonPreview').textContent=JSON.stringify(exportData(active,'id'),null,2);
- $('cancelEdit').classList.toggle('hidden',editingId===null);
-}
+const FILES={skin:'skins.json',addon:'addons.json',games:'games.json'},EN_FILES={addon:'addons-en.json',games:'games-en.json'},LABELS={skin:'Skin',addon:'Addon',games:'Game & Tools'};
+const STORE='arpimc-zone-json-generator-v5-final-';const SEED={skin:[],addon:[],games:[]};let active='skin',language='id',editingId=null,db={};
+for(const k of Object.keys(FILES)){try{const raw=localStorage.getItem(STORE+k);db[k]=raw===null?[]:JSON.parse(raw);if(!Array.isArray(db[k]))db[k]=[]}catch{db[k]=[]}}
+const MAP={skin:[['Skin Cowok','cowok'],['Skin Cewek','cewek'],['Skin PVP','pvp'],['Template Skin','template'],['Skin Pack','pack'],['Skin Couple','couple'],['Skin Google','google'],['Lain-lain','lain-lain']],addon:[['Addon','addon'],['Pack','pack'],['Shader','shader'],['UI','ui'],['Horor','horor'],['Survival','survival'],['Maps','maps'],['Lain-lain','lain-lain']],games:[['Game','game'],['Tools','tools']]};
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),slugify=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\|/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),today=()=>{const m=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];const d=new Date();return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()}`},nextId=()=>Math.max(0,...db[active].map(x=>Number(x.id)||0))+1;
+function galleryUrls(s){return String(s||'').split(/[\n,]+/).map(x=>x.trim()).filter(Boolean)}
+function mapValue(){return $('categoryMap').value||MAP[active]?.[0]?.[1]||''}
+function schema(){if(active==='skin')return [['tag','Nama/tag skin','text',true,'Contoh: SKIN COWOK | CR ARPI'],['gambar','URL gambar','url',true,'https://example.com/skin.png'],['link_download','URL download','url',true,'https://...'],['deskripsi','Deskripsi / credit','text',false,'Credit by ...'],['tanggal_upload','Tanggal upload','text',true,today()],['galeri_enabled','Galeri opsional','checkbox',false,''],['galeri_urls','URL galeri tambahan','textarea',false,'Satu URL per baris...']];if(active==='addon')return [['nama','Nama addon/pack','text',true,'Contoh: BSL Y Shader'],['gambar','URL gambar','url',true,'https://example.com/kka.png'],['link_download','URL download','url',true,'https://example.com/oakska.mcpack'],['deskripsi','Deskripsi Indonesia','textarea',true,'ini adalah contoh'],['deskripsi_en','Deskripsi Inggris','textarea',true,'this is example'],['versi','Versi Minecraft','text',false,'1.26+'],['ukuran','Ukuran file','text',false,'9,53 mb'],['tanggal_upload','Tanggal upload','text',true,today()],['galeri_enabled','Galeri opsional','checkbox',false,''],['galeri_urls','URL galeri tambahan','textarea',false,'Satu URL per baris...']];return [['nama','Nama game/tools','text',true,'Contoh: Minecraft Quiz'],['deskripsi','Deskripsi Indonesia','textarea',true,'ini adalah contoh'],['deskripsi_en','Deskripsi Inggris','textarea',true,'this is example'],['link','URL tujuan','url',true,'https://...'],['tanggal_upload','Tanggal upload','text',true,today()]]}
+function fieldHTML(f){const[k,label,type,req,ph]=f;if(type==='checkbox')return `<div class="wide gallery-box"><label class="gallery-toggle"><input name="${k}" type="checkbox"> Aktifkan galeri (opsional, default Off)</label></div>`;if(type==='textarea')return `<div class="wide"><label>${label}${req?' *':''}</label><textarea name="${k}" placeholder="${esc(ph||'')}" ${req?'required':''}></textarea></div>`;return `<div><label>${label}${req?' *':''}</label><input name="${k}" type="${type}" placeholder="${esc(ph||'')}" ${req?'required':''}></div>`}
+function output(kind,lang){return db[kind].map(x=>{const y={...x};const g=galleryUrls(y.galeri_urls||y.galeri);delete y.galeri_enabled;delete y.galeri_urls;if(!x.galeri_enabled||!g.length)delete y.galeri;else y.galeri=g;if(kind!=='skin'){if(lang==='en')y.deskripsi=y.deskripsi_en||'';delete y.deskripsi_en}return y})}
 function persist(){localStorage.setItem(STORE+active,JSON.stringify(db[active]));render()}
-function clearForm(){ $('editor').reset();editingId=null;render()}
-function editItem(id){
- const item=db[active].find(x=>String(x.id)===String(id));if(!item)return;
- editingId=item.id;render();
- for(const [k,v] of Object.entries(item)){const el=$('editor').elements.namedItem(k);if(el)el.value=v??'';}
- const mapped=$('editor').elements.namedItem(active==='skin'||active==='addon'?'kategori':'jenis');
- if(mapped && [...$('categoryMap').options].some(o=>o.value===mapped.value))$('categoryMap').value=mapped.value;
- $('mappingValue').value=$('categoryMap').value||'—';
- $('formTitle').textContent='Edit '+LABELS[active];$('modePill').textContent='Mode edit · ID '+id;
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function removeItem(id){
- if(!confirm('Hapus item ID '+id+' dari '+FILES[active]+'?'))return;
- db[active]=db[active].filter(x=>String(x.id)!==String(id));if(String(editingId)===String(id))editingId=null;persist();$('status').textContent='Item berhasil dihapus.';
-}
-$('editor').onsubmit=e=>{
- e.preventDefault();
- const fd=new FormData(e.currentTarget);
- const values={};
- for(const f of schema()){const k=f[0];values[k]=String(fd.get(k)||'').trim();}
- if(active!=='skin' && (!values.deskripsi || !values.deskripsi_en)){$('status').textContent='Form ditolak: deskripsi Indonesia dan Inggris wajib diisi.';return}
- if(!values.tanggal_upload)values.tanggal_upload=todayLabel();
- if(active==='skin' && !values.deskripsi){
-   const match=String(values.tag||'').match(/\bCR\s+(.+)$/i);
-   if(match)values.deskripsi='Credit by '+match[1].trim().toUpperCase();
- }
- const id=editingId===null?nextId():editingId;
- const oldRecord=db[active].find(x=>String(x.id)===String(id));
- if(oldRecord && !values.tanggal_upload)values.tanggal_upload=oldRecord.tanggal_upload||todayLabel();
- let item;
- if(active==='skin'){
-   const slug=slugify(values.tag)+'-'+id;
-   item={id,slug,tag:values.tag,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,tanggal_upload:values.tanggal_upload,galeri_mode:values.galeri_mode,galeri_urls:values.galeri_urls};
-   if(values.galeri_mode==='on'){const galeri=galleryList(values.galeri_urls);if(galeri.length)item.galeri=galeri;}
-  }else if(active==='addon'){
-   item={id,nama:values.nama,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,deskripsi_en:values.deskripsi_en,versi:values.versi,ukuran:values.ukuran,tanggal_upload:values.tanggal_upload,galeri_mode:values.galeri_mode,galeri_urls:values.galeri_urls};
-   if(values.galeri_mode==='on'){const galeri=galleryList(values.galeri_urls);if(galeri.length)item.galeri=galeri;}
-  }else{
-   const jenis=values.jenis==='tools'?'tools':'game';
-   item={id,nama:values.nama,deskripsi:values.deskripsi,deskripsi_en:values.deskripsi_en,link:values.link,tipe:values.tipe,tanggal_upload:values.tanggal_upload,jenis};
-  }
- const index=db[active].findIndex(x=>String(x.id)===String(id));
- if(index>=0)db[active][index]=item;else db[active].push(item);
- db[active].sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0));
- persist();editingId=null;$('editor').reset();render();
- $('status').textContent='Data tersimpan. Struktur dan urutan field mengikuti JSON asli ArpiMC Zone.';
-};
-$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;active=b.dataset.tab;editingId=null;render();restoreDraft()};
-$('clearForm').onclick=clearForm;$('cancelEdit').onclick=clearForm;
-function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function exportData(kind,language){const rows=db[kind].map(x=>{const y={...x};const mode=y.galeri_mode;const urls=galleryList(y.galeri_urls);delete y.galeri_mode;delete y.galeri_urls;if(mode!=='on'||!urls.length)delete y.galeri;else y.galeri=urls;if(kind!=='skin'){if(language==='en')y.deskripsi=y.deskripsi_en||'';delete y.deskripsi_en;}return y});return rows}
-$('downloadOne').onclick=()=>download(FILES[active],exportData(active,'id'));
-$('downloadEnglish').onclick=()=>{if(active==='skin'){$('status').textContent='Skin hanya memiliki file Indonesia.';return}download(EN_FILES[active],exportData(active,'en'))};
-$('downloadAll').onclick=()=>{const jobs=[['skins.json',exportData('skin','id')],['addons.json',exportData('addon','id')],['addons-en.json',exportData('addon','en')],['games.json',exportData('games','id')],['games-en.json',exportData('games','en')]];jobs.forEach(([name,data],i)=>setTimeout(()=>download(name,data),i*350))};
-$('copyJson').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(exportData(active,'id'),null,2));$('status').textContent='JSON berhasil disalin.'}catch{$('status').textContent='Clipboard tidak tersedia di browser ini.'}};
-$('importFile').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw Error('Root JSON harus berupa array [].');
- const required=active==='skin'?['id','tag','kategori','gambar','link_download','tanggal_upload']:active==='addon'?['id','nama','kategori','gambar','link_download','tanggal_upload']:['id','nama','deskripsi','link','tipe','tanggal_upload','jenis'];
- const invalid=parsed.findIndex(x=>!x||typeof x!=='object'||required.some(k=>x[k]===undefined));
- if(invalid>=0)throw Error('Struktur item nomor '+(invalid+1)+' tidak cocok. Wajib ada: '+required.join(', '));
- if(!confirm(`Ganti isi ${active==='skin'?FILES[active]:FILES[active]+' ID/EN'} dengan ${parsed.length} item dari file ini?`))return;
- const isEnglish=/-en\.json$/i.test(file.name);
- if(active!=='skin' && isEnglish){const byId=new Map(db[active].map(x=>[String(x.id),x]));parsed.forEach(x=>{const target=byId.get(String(x.id));if(target)target.deskripsi_en=x.deskripsi||'';else db[active].push({...x,deskripsi:'',deskripsi_en:x.deskripsi||'',galeri_mode:Array.isArray(x.galeri)&&x.galeri.length?'on':'off',galeri_urls:Array.isArray(x.galeri)?x.galeri.join('\n'):''});});}
- else db[active]=parsed.map(x=>{const y=active!=='skin'?({...x,deskripsi_en:x.deskripsi_en||''}):{...x};if(Array.isArray(y.galeri)&&y.galeri.length){y.galeri_mode='on';y.galeri_urls=y.galeri.join('\n')}else{y.galeri_mode='off';y.galeri_urls=''}return y});
- persist();$('status').textContent=`Impor berhasil: ${parsed.length} item dari ${file.name}.`;
- }catch(err){alert('Impor gagal: '+err.message)}finally{e.target.value=''}
-};
-$('deleteAll').onclick=()=>{if(confirm('Hapus seluruh data '+FILES[active]+' dari penyimpanan lokal?')){db[active]=[];editingId=null;persist();$('status').textContent='Semua data tab aktif dihapus.'}};
-$('restoreSeed').onclick=()=>{if(confirm('Kosongkan semua data '+FILES[active]+' pada generator lokal?')){db[active]=[];editingId=null;persist();$('status').textContent='Data tab berhasil dikosongkan.'}};
-function draftKey(){return STORE+'draft-'+active}
-function saveDraft(){
- const form=$('editor');if(!form)return;
- const values={};for(const f of schema()){const el=form.elements.namedItem(f[0]);if(el)values[f[0]]=el.value}
- try{localStorage.setItem(draftKey(),JSON.stringify({editingId,values,navbar:$('categoryMap').value}));$('status').textContent='Draft form tersimpan otomatis.'}catch{}
-}
-function restoreDraft(){
- try{const d=JSON.parse(localStorage.getItem(draftKey())||'null');if(!d)return;
- editingId=d.editingId??null;
- for(const [k,v] of Object.entries(d.values||{})){const el=$('editor').elements.namedItem(k);if(el)el.value=v}
- if(d.navbar && [...$('categoryMap').options].some(o=>o.value===d.navbar))$('categoryMap').value=d.navbar;
- $('mappingValue').value=$('categoryMap').value||'—';
- }catch{}
-}
-$('editor').addEventListener('input',saveDraft);
-$('editor').addEventListener('change',saveDraft);
-$('categoryMap').onchange=()=>{
- const key=active==='skin'||active==='addon'?'kategori':'jenis';
- const el=$('editor').elements.namedItem(key);if(el)el.value=$('categoryMap').value;
- $('mappingValue').value=$('categoryMap').value;saveDraft();
-};
-const originalPersist=persist;
-persist=function(){originalPersist();localStorage.removeItem(draftKey())};
-const originalClearForm=clearForm;
-clearForm=function(){originalClearForm();localStorage.removeItem(draftKey())};
-const originalEditItem=editItem;
-editItem=function(id){originalEditItem(id);const key=active==='skin'||active==='addon'?'kategori':'jenis';const el=$('editor').elements.namedItem(key);if(el && [...$('categoryMap').options].some(o=>o.value===el.value))$('categoryMap').value=el.value;$('mappingValue').value=$('categoryMap').value||'—';saveDraft()};
+function render(){const opts=MAP[active]||[];$('categoryMap').innerHTML=opts.map(([l,v])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');$('categoryMap').value=opts[0]?.[1]||'';$('mappingValue').value=mapValue();$('fields').innerHTML=schema().map(fieldHTML).join('');$('formTitle').textContent=(editingId===null?'Tambah ':'Edit ')+LABELS[active];$('modePill').textContent=editingId===null?'Mode tambah':'Mode edit · ID '+editingId;$('listTitle').textContent=FILES[active]+' · '+LABELS[active];$('countPill').textContent=db[active].length+' item';const vals=[...new Set(db[active].map(x=>x.kategori||x.jenis||x.tipe).filter(Boolean))];$('stats').innerHTML=`<span class="stat">${db[active].length} data tersimpan</span><span class="stat">${vals.length} kategori</span><span class="stat">ID berikutnya: ${nextId()}</span>`;$('items').innerHTML=db[active].map(x=>`<div class="entry"><div><strong>${esc(x.tag||x.nama||'Tanpa nama')}</strong><small>${esc([x.kategori||x.jenis||x.tipe,x.tanggal_upload,'ID '+x.id].filter(Boolean).join(' · '))}</small></div><div class="entry-actions"><button class="muted" data-edit="${esc(x.id)}">Edit</button><button class="danger" data-remove="${esc(x.id)}">Hapus</button></div></div>`).join('')||'<p class="note">Belum ada data pada tab ini.</p>';document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editItem(b.dataset.edit));document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeItem(b.dataset.remove));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===active));document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===language));$('languageTabs').classList.toggle('hidden',active==='skin');$('languageHint').textContent=active==='skin'?'Indonesia':language==='id'?'Indonesia':'Inggris';$('jsonTitle').textContent=`Khusus ${language==='id'?'Indonesia':'Inggris'} · ${language==='id'?FILES[active]:EN_FILES[active]||FILES[active]}`;$('jsonNote').textContent=active==='skin'?'Skin hanya memiliki JSON Indonesia.':'JSON ini khusus bahasa '+(language==='id'?'Indonesia':'Inggris')+'.';$('downloadLang').textContent='Download '+(language==='id'?'Indonesia':'Inggris')+' JSON';$('jsonPreview').textContent=JSON.stringify(output(active,language),null,2);$('cancelEdit').classList.toggle('hidden',editingId===null)}
+function clearForm(){editingId=null;render();$('editor').reset();$('categoryMap').value=MAP[active][0][1];$('mappingValue').value=mapValue()}
+function editItem(id){const x=db[active].find(v=>String(v.id)===String(id));if(!x)return;editingId=x.id;render();for(const f of schema()){const el=$('editor').elements.namedItem(f[0]);if(!el)continue;if(f[2]==='checkbox')el.checked=x.galeri_enabled===true;else el.value=f[0]==='galeri_urls'?(x.galeri||[]).join('\n'):(x[f[0]]??'')}if(active==='skin'||active==='addon'){$('categoryMap').value=x.kategori||MAP[active][0][1];$('mappingValue').value=mapValue()}window.scrollTo({top:0,behavior:'smooth'})}
+function removeItem(id){if(!confirm('Hapus item ID '+id+'?'))return;db[active]=db[active].filter(x=>String(x.id)!==String(id));if(String(editingId)===String(id))editingId=null;persist();$('status').textContent='Item berhasil dihapus.'}
+$('editor').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget),v={};for(const f of schema()){v[f[0]]=f[2]==='checkbox'?fd.has(f[0]):String(fd.get(f[0])||'').trim()}if(active!=='skin'&&(!v.deskripsi||!v.deskripsi_en)){$('status').textContent='Form ditolak: Deskripsi Indonesia dan Deskripsi Inggris wajib diisi.';return}const id=editingId===null?nextId():editingId,g=v.galeri_enabled?galleryUrls(v.galeri_urls):[],item=active==='skin'?{id,slug:slugify(v.tag)+'-'+id,tag:v.tag,kategori:mapValue(),gambar:v.gambar,link_download:v.link_download,deskripsi:v.deskripsi,tanggal_upload:v.tanggal_upload,galeri_enabled:v.galeri_enabled,galeri:g}:{id,nama:v.nama,kategori:active==='addon'?mapValue():undefined,gambar:v.gambar,link_download:v.link_download,deskripsi:v.deskripsi,deskripsi_en:v.deskripsi_en,versi:v.versi,ukuran:v.ukuran,tanggal_upload:v.tanggal_upload,galeri_enabled:v.galeri_enabled,galeri:g,link:v.link,tipe:active==='games'?(mapValue()==='tools'?'tools':'games'):undefined,jenis:active==='games'?(mapValue()==='tools'?'tools':'game'):undefined};Object.keys(item).forEach(k=>item[k]===undefined&&delete item[k]);const ix=db[active].findIndex(x=>String(x.id)===String(id));if(ix>=0)db[active][ix]=item;else db[active].push(item);db[active].sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0));persist();editingId=null;$('editor').reset();render();$('status').textContent='Data tersimpan. Indonesia dan Inggris dipisahkan saat download.'};
+$('mainTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;active=b.dataset.tab;language='id';editingId=null;render()};$('languageTabs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b||active==='skin')return;language=b.dataset.lang;render()};$('categoryMap').onchange=()=>{$('mappingValue').value=mapValue()};$('clearForm').onclick=clearForm;$('cancelEdit').onclick=clearForm;
+function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('downloadLang').onclick=()=>download(language==='id'?FILES[active]:EN_FILES[active],output(active,language));$('copyLang').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(output(active,language),null,2));$('status').textContent='JSON berhasil disalin.'}catch{$('status').textContent='Clipboard tidak tersedia.'}};$('downloadAll').onclick=()=>[['skins.json',output('skin','id')],['addons.json',output('addon','id')],['addons-en.json',output('addon','en')],['games.json',output('games','id')],['games-en.json',output('games','en')]].forEach(([n,d],i)=>setTimeout(()=>download(n,d),i*350));
+$('importLang').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw Error('Root JSON harus berupa array [].');const req=active==='skin'?['id','tag','kategori','gambar','link_download','tanggal_upload']:active==='addon'?['id','nama','kategori','gambar','link_download','deskripsi','tanggal_upload']:['id','nama','deskripsi','link','tipe','tanggal_upload','jenis'];const bad=parsed.findIndex(x=>!x||typeof x!=='object'||req.some(k=>x[k]===undefined));if(bad>=0)throw Error('Item nomor '+(bad+1)+' tidak sesuai.');if(!confirm('Impor '+parsed.length+' item ke JSON '+(language==='id'?'Indonesia':'Inggris')+'?'))return;const en=language==='en';if(active==='skin'||!en){db[active]=parsed.map(x=>({...x,galeri_enabled:Array.isArray(x.galeri)&&x.galeri.length>0,galeri:Array.isArray(x.galeri)?x.galeri:[]}))}else{const by=new Map(db[active].map(x=>[String(x.id),x]));parsed.forEach(x=>{const old=by.get(String(x.id));if(old)old.deskripsi_en=x.deskripsi;else db[active].push({...x,deskripsi:'',deskripsi_en:x.deskripsi,galeri_enabled:false,galeri:[]})})}persist();$('status').textContent='Upload JSON berhasil.'}catch(err){alert('Upload gagal: '+err.message)}finally{e.target.value=''}};
+$('deleteAll').onclick=()=>{if(confirm('Hapus semua data tab ini dari penyimpanan lokal?')){db[active]=[];editingId=null;persist();$('status').textContent='Semua data tab dihapus.'}};$('resetData').onclick=()=>{if(confirm('Reset tab ini menjadi 0 item?')){db[active]=structuredClone(SEED[active]);editingId=null;persist();$('status').textContent='Tab dikembalikan ke 0 item.'}};
 render();
-restoreDraft();
 </script></body></html>
