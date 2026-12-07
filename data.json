@@ -41,6 +41,15 @@
       "link": "https://saweria.co/arpimc/toko-top-up"
     }
   ],
+  "system_paths": [
+    {"nama":"Beranda","link":"https://arpimc.zone.id/","keterangan":"Halaman utama ArpiMC Zone"},
+    {"nama":"Koleksi Skin","link":"https://arpimc.zone.id/skin","keterangan":"Katalog skin Minecraft"},
+    {"nama":"Koleksi Addon","link":"https://arpimc.zone.id/addon","keterangan":"Katalog addon dan resource pack"},
+    {"nama":"Koleksi Game","link":"https://arpimc.zone.id/game","keterangan":"Halaman game pilihan"},
+    {"nama":"Tools","link":"https://arpimc.zone.id/tools","keterangan":"Alat bantu dan utilitas Minecraft"},
+    {"nama":"Info","link":"https://arpimc.zone.id/info","keterangan":"Panduan dan informasi ArpiMC Zone"},
+    {"nama":"Panduan Instalasi Addon","link":"https://arpimc.zone.id/panduan-addon.html","keterangan":"Panduan memasang addon Minecraft Bedrock"}
+  ],
   "dukungan": [
     {
       "nama": "Dukung melalui Saweria",

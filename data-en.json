@@ -14,6 +14,15 @@
     {"nama":"Prompt Maker","link":"https://arpimc-gen-v4.vercel.app"},
     {"nama":"All Game Top-Up","link":"https://saweria.co/arpimc/toko-top-up"}
   ],
+  "system_paths": [
+    {"nama":"Home","link":"https://arpimc.zone.id/","keterangan":"ArpiMC Zone home page"},
+    {"nama":"Skin Collection","link":"https://arpimc.zone.id/skin","keterangan":"Minecraft skin catalog"},
+    {"nama":"Addon Collection","link":"https://arpimc.zone.id/addon","keterangan":"Add-on and resource pack catalog"},
+    {"nama":"Game Collection","link":"https://arpimc.zone.id/game","keterangan":"Selected games page"},
+    {"nama":"Tools","link":"https://arpimc.zone.id/tools","keterangan":"Minecraft utilities and tools"},
+    {"nama":"Info","link":"https://arpimc.zone.id/info","keterangan":"ArpiMC Zone guides and information"},
+    {"nama":"Addon Installation Guide","link":"https://arpimc.zone.id/panduan-addon.html","keterangan":"Minecraft Bedrock add-on installation guide"}
+  ],
   "dukungan": [
     {"nama":"Support via Saweria","link":"https://saweria.co/arpimc"},
     {"nama":"Support via Sociabuzz","link":"https://sociabuzz.com/arpi_mc/tribe"}
