@@ -34,16 +34,16 @@ pre{background:#101827;color:#dce8f8;padding:13px;border-radius:10px;overflow:au
 @media(max-width:650px){body{padding:10px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.entry{grid-template-columns:1fr}.entry-actions button{flex:1}.panel{padding:13px}header{padding:18px}}
 </style></head>
 <body><main class="app">
-<header><div class="topline"><div><h1>ArpiMC JSON Generator</h1><p>Generator sesuai struktur JSON asli ArpiMC Zone.</p></div><span class="pill">V5 · Local JSON</span></div></header>
+<header><div class="topline"><div><h1>ArpiMC JSON Generator</h1><p>Generator lokal ArpiMC Zone · skin tetap, addon/game bilingual.</p></div><span class="pill">V5 · Local JSON</span></div></header>
 <nav class="tabs" id="tabs">
 <button data-tab="skin" class="active">skins.json</button>
-<button data-tab="addon">addons.json</button>
-<button data-tab="games">games.json</button>
+<button data-tab="addon">addons ID/EN</button>
+<button data-tab="games">games ID/EN</button>
 </nav>
 <section class="panel">
 <div class="topline"><h2 id="formTitle">Tambah Skin</h2><span class="pill" id="modePill">Mode tambah</span></div>
 <div class="panel" style="margin:0 0 12px;padding:12px;background:#f8fafc;box-shadow:none">
-<h3 style="margin:0 0 5px">Mapping kategori</h3><p class="note" style="margin:0 0 8px">Pilih label kategori; nilai JSON akan diisi otomatis sesuai jenis data.</p><div class="grid" style="align-items:end"><div><label for="categoryMap">Kategori</label><select id="categoryMap"></select></div><div><label>Nilai JSON</label><input id="mappingValue" readonly value="cowok"></div></div></div>
+<h3 style="margin:0 0 5px">Mapping Navbar</h3><p class="note" style="margin:0 0 8px">Pilih bagian navbar; nilai JSON kompatibel akan diisi otomatis.</p><div class="grid" style="align-items:end"><div><label for="categoryMap">Navbar</label><select id="categoryMap"></select></div><div><label>Nilai JSON</label><input id="mappingValue" readonly value="cowok"></div></div></div>
 <form id="editor">
 <div class="grid" id="fields"></div>
 <div class="actions"><button class="primary" type="submit" id="saveBtn">Simpan data</button><button type="button" id="cancelEdit" class="muted hidden">Batal edit</button><button type="button" id="clearForm" class="muted">Kosongkan form</button></div>
@@ -55,23 +55,24 @@ pre{background:#101827;color:#dce8f8;padding:13px;border-radius:10px;overflow:au
 <div class="stats" id="stats"></div>
 <div class="list" id="items"></div>
 <div class="actions">
-<button class="primary" id="downloadOne">Download JSON ini</button>
+<button class="primary" id="downloadOne">Download JSON ID</button><button id="downloadEnglish">Download JSON EN</button>
 <button id="copyJson">Salin JSON</button>
 <label class="file-label">Impor JSON<input id="importFile" type="file" accept=".json,application/json"></label>
-<button id="downloadAll" class="muted">Download 3 JSON</button>
-<button id="restoreSeed" class="muted">Pulihkan data awal</button>
+<button id="downloadAll" class="muted">Download semua JSON ID/EN</button>
+<button id="restoreSeed" class="muted">Reset ke kosong</button>
 <button id="deleteAll" class="danger">Hapus semua data tab ini</button>
 </div>
 <p class="status" id="status">Perubahan tersimpan otomatis di penyimpanan browser ini.</p>
 </section>
 <section class="panel"><h2>Preview JSON</h2><pre id="jsonPreview">[]</pre></section>
-<p class="note">Penyimpanan menggunakan LocalStorage pada browser/perangkat ini. Data awal selalu kosong (0 item). Generator ini dimulai kosong; data hanya tersimpan lokal di browser/perangkat ini. Impor akan mengganti data tab aktif. Ekspor/download menghasilkan file dengan nama asli: skins.json, addons.json, atau games.json.</p>
+<p class="note">Penyimpanan menggunakan LocalStorage pada browser/perangkat ini. Data awal selalu kosong (0 item). Generator ini dimulai kosong; data hanya tersimpan lokal di browser/perangkat ini. Impor akan mengganti data tab aktif. Ekspor addon/game menghasilkan pasangan file ID dan EN: addons.json + addons-en.json, games.json + games-en.json; skin tetap skins.json.</p>
 </main>
 <script>
 const FILES={skin:'skins.json',addon:'addons.json',games:'games.json'};
+	const EN_FILES={addon:'addons-en.json',games:'games-en.json'};
 const LABELS={skin:'Skin',addon:'Addon',games:'Game & Tools'};
 const SEED={"skin":[],"addon":[],"games":[]}
-const STORE='arpimc-zone-json-generator-v5-local-';
+const STORE='arpimc-zone-json-generator-v5-bilingual-navbar-';
 let db={};
 for(const k of Object.keys(FILES)){
  try{const saved=localStorage.getItem(STORE+k);db[k]=saved===null?[]:JSON.parse(saved);if(!Array.isArray(db[k]))db[k]=[];}
@@ -91,30 +92,32 @@ const todayLabel=()=>{const d=new Date();return `${d.getDate()} ${['Jan','Feb','
 function nextId(){return Math.max(0,...db[active].map(x=>Number(x.id)||0))+1}
 function schema(){
  if(active==='skin')return [
- ['tag','Nama/tag skin','text',true,'Contoh: SKIN COWOK | CR ARPI'],
- ['kategori','Kategori','select',true,CATEGORY_MAP.skin.map(x=>x[1])],
- ['gambar','URL gambar','url',true,'https://...'],
- ['link_download','URL download','url',true,'https://...'],
- ['deskripsi','Deskripsi / credit','text',false,'Credit by ...'],
- ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
+  ['tag','Nama/tag skin','text',true,'Contoh: SKIN COWOK | CR ARPI'],
+  ['kategori','Navbar','select',true,CATEGORY_MAP.skin.map(x=>x[1])],
+  ['gambar','URL gambar','url',true,'https://...'],
+  ['link_download','URL download','url',true,'https://...'],
+  ['deskripsi','Deskripsi / credit','text',false,'Credit by ...'],
+  ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
  ];
  if(active==='addon')return [
- ['nama','Nama addon/pack','text',true,'Contoh: BSL Y Shaders'],
- ['kategori','Kategori','select',true,CATEGORY_MAP.addon.map(x=>x[1])],
- ['gambar','URL gambar','url',true,'https://...'],
- ['link_download','URL download','url',true,'https://...'],
- ['deskripsi','Deskripsi','textarea',false,'Deskripsi konten...'],
- ['versi','Versi Minecraft','text',false,'1.26+'],
- ['ukuran','Ukuran file','text',false,'9,53 mb'],
- ['tanggal_upload','Tanggal upload','text',true,todayLabel()]
+  ['nama','Nama addon/pack','text',true,'Contoh: BSL Y Shaders'],
+  ['kategori','Navbar','select',true,CATEGORY_MAP.addon.map(x=>x[1])],
+  ['gambar','URL gambar','url',true,'https://...'],
+  ['link_download','URL download','url',true,'https://...'],
+  ['deskripsi','Deskripsi Indonesia','textarea',true,'Deskripsi konten dalam bahasa Indonesia...'],
+  ['deskripsi_en','Description English','textarea',true,'Content description in English...'],
+  ['versi','Versi Minecraft','text',false,'1.26+'],
+  ['ukuran','Ukuran file','text',false,'9,53 mb'],
+  ['tanggal_upload','Tanggal upload','text',true,todayLabel()]
  ];
  return [
- ['nama','Nama game/tools','text',true,'Contoh: Minecraft Quiz'],
- ['deskripsi','Deskripsi','textarea',false,'Deskripsi singkat...'],
- ['link','URL tujuan','url',true,'https://...'],
- ['tipe','Tipe tampilan','select',true,['games','tools']],
- ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
- ['jenis','Jenis item','select',true,['game','tools']]
+  ['nama','Nama game/tools','text',true,'Contoh: Minecraft Quiz'],
+  ['deskripsi','Deskripsi Indonesia','textarea',true,'Deskripsi singkat dalam bahasa Indonesia...'],
+  ['deskripsi_en','Description English','textarea',true,'Short description in English...'],
+  ['link','URL tujuan','url',true,'https://...'],
+  ['tipe','Navbar','select',true,['games','tools']],
+  ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
+  ['jenis','Jenis item','select',true,['game','tools']]
  ];
 }
 function fieldHTML(f){
@@ -141,11 +144,11 @@ function render(){
    categoryControl.value=$('categoryMap').value;
  }
  $('mappingValue').value=$('categoryMap').value||'—';
- $('schemaNote').textContent=active==='skin'?'Struktur: id, slug, tag, kategori, gambar, link_download, deskripsi, tanggal_upload. Slug dibuat otomatis dari tag dan ID.':active==='addon'?'Struktur: id, nama, kategori, gambar, link_download, deskripsi, versi, ukuran, tanggal_upload.':'Struktur: id, nama, deskripsi, link, tipe, tanggal_upload, jenis. Item jenis tools otomatis dikenali oleh generator halaman detail Manus.';
- $('listTitle').textContent=FILES[active]+' · '+LABELS[active];
+ $('schemaNote').textContent=active==='skin'?'Struktur output: id, slug, tag, kategori, gambar, link_download, deskripsi, tanggal_upload. Label form memakai Navbar.':active==='addon'?'Struktur internal: id, nama, kategori, gambar, link_download, deskripsi, deskripsi_en, versi, ukuran, tanggal_upload. Download dipisah menjadi addons.json dan addons-en.json.':'Struktur internal: id, nama, deskripsi, deskripsi_en, link, tipe, tanggal_upload, jenis. Download dipisah menjadi games.json dan games-en.json.';
+ $('listTitle').textContent=(active==='skin'?FILES[active]:FILES[active]+' + '+EN_FILES[active])+' · '+LABELS[active];
  $('countPill').textContent=db[active].length+' item';
  const cats=[...new Set(db[active].map(x=>x.kategori||x.jenis||x.tipe).filter(Boolean))];
- $('stats').innerHTML=`<span class="stat">${db[active].length} data tersimpan</span><span class="stat">${cats.length} kategori/jenis</span><span class="stat">ID berikutnya: ${nextId()}</span>`;
+ $('stats').innerHTML=`<span class="stat">${db[active].length} data tersimpan</span><span class="stat">${cats.length} navbar/jenis</span><span class="stat">ID berikutnya: ${nextId()}</span>`;
  $('items').innerHTML=db[active].map(x=>{
  const title=x.tag||x.nama||'Tanpa nama',sub=[x.kategori||x.jenis||x.tipe,x.tanggal_upload,'ID '+x.id].filter(Boolean).join(' · ');
  return `<div class="entry"><div><strong>${esc(title)}</strong><small>${esc(sub)}</small></div><div class="entry-actions"><button class="muted" data-edit="${esc(x.id)}">Edit</button><button class="danger" data-remove="${esc(x.id)}">Hapus</button></div></div>`;
@@ -188,12 +191,12 @@ $('editor').onsubmit=e=>{
  if(active==='skin'){
    const slug=slugify(values.tag)+'-'+id;
    item={id,slug,tag:values.tag,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,tanggal_upload:values.tanggal_upload};
- }else if(active==='addon'){
-   item={id,nama:values.nama,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,versi:values.versi,ukuran:values.ukuran,tanggal_upload:values.tanggal_upload};
- }else{
-   const jenis=values.tipe==='tools'?'tools':'game';
-   item={id,nama:values.nama,deskripsi:values.deskripsi,link:values.link,tipe:values.tipe,tanggal_upload:values.tanggal_upload,jenis};
- }
+  }else if(active==='addon'){
+   item={id,nama:values.nama,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,deskripsi_en:values.deskripsi_en,versi:values.versi,ukuran:values.ukuran,tanggal_upload:values.tanggal_upload};
+  }else{
+   const jenis=values.jenis==='tools'?'tools':'game';
+   item={id,nama:values.nama,deskripsi:values.deskripsi,deskripsi_en:values.deskripsi_en,link:values.link,tipe:values.tipe,tanggal_upload:values.tanggal_upload,jenis};
+  }
  const index=db[active].findIndex(x=>String(x.id)===String(id));
  if(index>=0)db[active][index]=item;else db[active].push(item);
  db[active].sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0));
@@ -203,8 +206,10 @@ $('editor').onsubmit=e=>{
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;active=b.dataset.tab;editingId=null;render();restoreDraft()};
 $('clearForm').onclick=clearForm;$('cancelEdit').onclick=clearForm;
 function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('downloadOne').onclick=()=>download(FILES[active],db[active]);
-$('downloadAll').onclick=()=>Object.keys(FILES).forEach((k,i)=>setTimeout(()=>download(FILES[k],db[k]),i*350));
+function exportData(kind,language){const rows=db[kind].map(x=>{const y={...x};if(kind!=='skin'){if(language==='en')y.deskripsi=y.deskripsi_en||'';delete y.deskripsi_en;}return y});return rows}
+$('downloadOne').onclick=()=>download(FILES[active],exportData(active,'id'));
+$('downloadEnglish').onclick=()=>{if(active==='skin'){$('status').textContent='Skin hanya memiliki file Indonesia.';return}download(EN_FILES[active],exportData(active,'en'))};
+$('downloadAll').onclick=()=>{const jobs=[['skins.json',exportData('skin','id')],['addons.json',exportData('addon','id')],['addons-en.json',exportData('addon','en')],['games.json',exportData('games','id')],['games-en.json',exportData('games','en')]];jobs.forEach(([name,data],i)=>setTimeout(()=>download(name,data),i*350))};
 $('copyJson').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(db[active],null,2));$('status').textContent='JSON berhasil disalin.'}catch{$('status').textContent='Clipboard tidak tersedia di browser ini.'}};
 $('importFile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
@@ -212,23 +217,26 @@ $('importFile').onchange=async e=>{
  const required=active==='skin'?['id','tag','kategori','gambar','link_download','tanggal_upload']:active==='addon'?['id','nama','kategori','gambar','link_download','tanggal_upload']:['id','nama','deskripsi','link','tipe','tanggal_upload','jenis'];
  const invalid=parsed.findIndex(x=>!x||typeof x!=='object'||required.some(k=>x[k]===undefined));
  if(invalid>=0)throw Error('Struktur item nomor '+(invalid+1)+' tidak cocok. Wajib ada: '+required.join(', '));
- if(!confirm(`Ganti seluruh isi ${FILES[active]} dengan ${parsed.length} item dari file ini?`))return;
- db[active]=parsed;persist();$('status').textContent=`Impor berhasil: ${parsed.length} item dari ${file.name}.`;
+ if(!confirm(`Ganti isi ${active==='skin'?FILES[active]:FILES[active]+' ID/EN'} dengan ${parsed.length} item dari file ini?`))return;
+ const isEnglish=/-en\.json$/i.test(file.name);
+ if(active!=='skin' && isEnglish){const byId=new Map(db[active].map(x=>[String(x.id),x]));parsed.forEach(x=>{const target=byId.get(String(x.id));if(target)target.deskripsi_en=x.deskripsi||'';else db[active].push({...x,deskripsi:'',deskripsi_en:x.deskripsi||''});});}
+ else db[active]=parsed.map(x=>active!=='skin'?({...x,deskripsi_en:x.deskripsi_en||''}):x);
+ persist();$('status').textContent=`Impor berhasil: ${parsed.length} item dari ${file.name}.`;
  }catch(err){alert('Impor gagal: '+err.message)}finally{e.target.value=''}
 };
 $('deleteAll').onclick=()=>{if(confirm('Hapus seluruh data '+FILES[active]+' dari penyimpanan lokal?')){db[active]=[];editingId=null;persist();$('status').textContent='Semua data tab aktif dihapus.'}};
-$('restoreSeed').onclick=()=>{if(confirm('Pulihkan data awal dari backup untuk '+FILES[active]+'? Data lokal tab ini akan diganti.')){db[active]=structuredClone(SEED[active]);editingId=null;persist();$('status').textContent='Data awal berhasil dipulihkan.'}};
+$('restoreSeed').onclick=()=>{if(confirm('Kosongkan semua data '+FILES[active]+' pada generator lokal?')){db[active]=[];editingId=null;persist();$('status').textContent='Data tab berhasil dikosongkan.'}};
 function draftKey(){return STORE+'draft-'+active}
 function saveDraft(){
  const form=$('editor');if(!form)return;
  const values={};for(const f of schema()){const el=form.elements.namedItem(f[0]);if(el)values[f[0]]=el.value}
- try{localStorage.setItem(draftKey(),JSON.stringify({editingId,values,category:$('categoryMap').value}));$('status').textContent='Draft form tersimpan otomatis.'}catch{}
+ try{localStorage.setItem(draftKey(),JSON.stringify({editingId,values,navbar:$('categoryMap').value}));$('status').textContent='Draft form tersimpan otomatis.'}catch{}
 }
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(draftKey())||'null');if(!d)return;
  editingId=d.editingId??null;
  for(const [k,v] of Object.entries(d.values||{})){const el=$('editor').elements.namedItem(k);if(el)el.value=v}
- if(d.category && [...$('categoryMap').options].some(o=>o.value===d.category))$('categoryMap').value=d.category;
+ if(d.navbar && [...$('categoryMap').options].some(o=>o.value===d.navbar))$('categoryMap').value=d.navbar;
  $('mappingValue').value=$('categoryMap').value||'—';
  }catch{}
 }
