@@ -136,6 +136,36 @@ def load_items(filename, kind):
     return found
 
 
+def write_sitemap(items_by_kind):
+    """Write a public URL + image sitemap for Google and other crawlers."""
+    routes = ['', 'skin', 'addon', 'game', 'tools', 'info']
+    entries = []
+    for route in routes:
+        loc = f'{SITE}/{route}' if route else f'{SITE}/'
+        entries.append(f'  <url><loc>{html.escape(loc)}</loc></url>')
+    for kind, items in items_by_kind.items():
+        for item in items:
+            ident = quote(str(item['id']))
+            loc = f'{SITE}/share/{kind}/{ident}/index.html'
+            title = item.get('tag') if kind == 'skin' else item.get('nama')
+            title = str(title or f'{kind.title()} {item["id"]}').strip()
+            image = str(item.get('gambar') or item.get('image') or '').strip()
+            image_xml = ''
+            if image:
+                image_xml = f'<image:image><image:loc>{html.escape(image)}</image:loc><image:title>{html.escape(title)}</image:title></image:image>'
+            entries.append(f'  <url><loc>{html.escape(loc)}</loc>{image_xml}</url>')
+    content = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+    content += '\n'.join(entries)
+    content += '\n</urlset>\n'
+    (ROOT / 'sitemap.xml').write_text(content, encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(
+        'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /panel-owner\n'
+        f'Sitemap: {SITE}/sitemap.xml\n',
+        encoding='utf-8',
+    )
+
+
 def main():
     old = []
     if MANIFEST.exists():
@@ -147,8 +177,11 @@ def main():
         raise RuntimeError('Format manifest preview tidak valid; proses dihentikan demi keamanan.')
 
     desired = {}
+    sitemap_items = {}
     for kind, filename in [('skin', 'skins.json'), ('addon', 'addons.json'), ('game', 'games.json'), ('tools', 'games.json')]:
-        for item in load_items(filename, kind):
+        loaded_items = load_items(filename, kind)
+        sitemap_items[kind] = loaded_items
+        for item in loaded_items:
             rel = (Path('share') / kind / str(item['id']) / 'index.html').as_posix()
             if rel in desired:
                 raise ValueError(f'Preview duplikat: {rel}')
@@ -190,6 +223,7 @@ def main():
     paths = sorted(desired)
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(paths, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    write_sitemap(sitemap_items)
     print(f'Preview selesai: {created} dibuat, {updated} diperbarui, {unchanged} tidak berubah, {removed} dihapus.')
 
 

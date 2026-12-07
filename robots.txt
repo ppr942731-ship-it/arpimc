@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /panel-owner
+Sitemap: https://arpimc.zone.id/sitemap.xml
