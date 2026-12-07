@@ -62,7 +62,7 @@ pre{background:#101827;color:#dce8f8;padding:13px;border-radius:10px;overflow:au
 <button id="restoreSeed" class="muted">Reset ke kosong</button>
 <button id="deleteAll" class="danger">Hapus semua data tab ini</button>
 </div>
-<p class="status" id="status">Perubahan tersimpan otomatis di penyimpanan browser ini.</p>
+<p class="status" id="status">Perubahan tersimpan otomatis di penyimpanan browser ini. Addon/Game wajib mengisi deskripsi Indonesia dan Inggris. Galeri Skin/Addon default Off.</p>
 </section>
 <section class="panel"><h2>Preview JSON</h2><pre id="jsonPreview">[]</pre></section>
 <p class="note">Penyimpanan menggunakan LocalStorage pada browser/perangkat ini. Data awal selalu kosong (0 item). Generator ini dimulai kosong; data hanya tersimpan lokal di browser/perangkat ini. Impor akan mengganti data tab aktif. Ekspor addon/game menghasilkan pasangan file ID dan EN: addons.json + addons-en.json, games.json + games-en.json; skin tetap skins.json.</p>
@@ -90,6 +90,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const slugify=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\|/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const todayLabel=()=>{const d=new Date();return `${d.getDate()} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()]} ${d.getFullYear()}`};
 function nextId(){return Math.max(0,...db[active].map(x=>Number(x.id)||0))+1}
+function galleryList(value){return String(value||'').split(/[\n,]+/).map(x=>x.trim()).filter(Boolean)}
 function schema(){
  if(active==='skin')return [
   ['tag','Nama/tag skin','text',true,'Contoh: SKIN COWOK | CR ARPI'],
@@ -98,6 +99,8 @@ function schema(){
   ['link_download','URL download','url',true,'https://...'],
   ['deskripsi','Deskripsi / credit','text',false,'Credit by ...'],
   ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
+  ['galeri_mode','Galeri','select',true,['off','on']],
+  ['galeri_urls','URL galeri tambahan','textarea',false,'Satu URL per baris (opsional)...'],
  ];
  if(active==='addon')return [
   ['nama','Nama addon/pack','text',true,'Contoh: BSL Y Shaders'],
@@ -108,7 +111,9 @@ function schema(){
   ['deskripsi_en','Description English','textarea',true,'Content description in English...'],
   ['versi','Versi Minecraft','text',false,'1.26+'],
   ['ukuran','Ukuran file','text',false,'9,53 mb'],
-  ['tanggal_upload','Tanggal upload','text',true,todayLabel()]
+  ['tanggal_upload','Tanggal upload','text',true,todayLabel()],
+  ['galeri_mode','Galeri','select',true,['off','on']],
+  ['galeri_urls','URL galeri tambahan','textarea',false,'Satu URL per baris (opsional)...']
  ];
  return [
   ['nama','Nama game/tools','text',true,'Contoh: Minecraft Quiz'],
@@ -144,7 +149,7 @@ function render(){
    categoryControl.value=$('categoryMap').value;
  }
  $('mappingValue').value=$('categoryMap').value||'—';
- $('schemaNote').textContent=active==='skin'?'Struktur output: id, slug, tag, kategori, gambar, link_download, deskripsi, tanggal_upload. Label form memakai Navbar.':active==='addon'?'Struktur internal: id, nama, kategori, gambar, link_download, deskripsi, deskripsi_en, versi, ukuran, tanggal_upload. Download dipisah menjadi addons.json dan addons-en.json.':'Struktur internal: id, nama, deskripsi, deskripsi_en, link, tipe, tanggal_upload, jenis. Download dipisah menjadi games.json dan games-en.json.';
+ $('schemaNote').textContent=active==='skin'?'Struktur output: id, slug, tag, kategori, gambar, link_download, deskripsi, tanggal_upload, galeri opsional. Label form memakai Navbar.':active==='addon'?'Struktur internal: id, nama, kategori, gambar, link_download, deskripsi, deskripsi_en, versi, ukuran, tanggal_upload, galeri opsional. Download dipisah menjadi addons.json dan addons-en.json.':'Struktur internal: id, nama, deskripsi, deskripsi_en, link, tipe, tanggal_upload, jenis. Download dipisah menjadi games.json dan games-en.json.';
  $('listTitle').textContent=(active==='skin'?FILES[active]:FILES[active]+' + '+EN_FILES[active])+' · '+LABELS[active];
  $('countPill').textContent=db[active].length+' item';
  const cats=[...new Set(db[active].map(x=>x.kategori||x.jenis||x.tipe).filter(Boolean))];
@@ -155,7 +160,7 @@ function render(){
  }).join('')||'<p class="note">Belum ada data pada tab ini.</p>';
  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editItem(b.dataset.edit));
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeItem(b.dataset.remove));
- $('jsonPreview').textContent=JSON.stringify(db[active],null,2);
+ $('jsonPreview').textContent=JSON.stringify(exportData(active,'id'),null,2);
  $('cancelEdit').classList.toggle('hidden',editingId===null);
 }
 function persist(){localStorage.setItem(STORE+active,JSON.stringify(db[active]));render()}
@@ -179,6 +184,7 @@ $('editor').onsubmit=e=>{
  const fd=new FormData(e.currentTarget);
  const values={};
  for(const f of schema()){const k=f[0];values[k]=String(fd.get(k)||'').trim();}
+ if(active!=='skin' && (!values.deskripsi || !values.deskripsi_en)){$('status').textContent='Form ditolak: deskripsi Indonesia dan Inggris wajib diisi.';return}
  if(!values.tanggal_upload)values.tanggal_upload=todayLabel();
  if(active==='skin' && !values.deskripsi){
    const match=String(values.tag||'').match(/\bCR\s+(.+)$/i);
@@ -190,9 +196,11 @@ $('editor').onsubmit=e=>{
  let item;
  if(active==='skin'){
    const slug=slugify(values.tag)+'-'+id;
-   item={id,slug,tag:values.tag,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,tanggal_upload:values.tanggal_upload};
+   item={id,slug,tag:values.tag,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,tanggal_upload:values.tanggal_upload,galeri_mode:values.galeri_mode,galeri_urls:values.galeri_urls};
+   if(values.galeri_mode==='on'){const galeri=galleryList(values.galeri_urls);if(galeri.length)item.galeri=galeri;}
   }else if(active==='addon'){
-   item={id,nama:values.nama,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,deskripsi_en:values.deskripsi_en,versi:values.versi,ukuran:values.ukuran,tanggal_upload:values.tanggal_upload};
+   item={id,nama:values.nama,kategori:values.kategori,gambar:values.gambar,link_download:values.link_download,deskripsi:values.deskripsi,deskripsi_en:values.deskripsi_en,versi:values.versi,ukuran:values.ukuran,tanggal_upload:values.tanggal_upload,galeri_mode:values.galeri_mode,galeri_urls:values.galeri_urls};
+   if(values.galeri_mode==='on'){const galeri=galleryList(values.galeri_urls);if(galeri.length)item.galeri=galeri;}
   }else{
    const jenis=values.jenis==='tools'?'tools':'game';
    item={id,nama:values.nama,deskripsi:values.deskripsi,deskripsi_en:values.deskripsi_en,link:values.link,tipe:values.tipe,tanggal_upload:values.tanggal_upload,jenis};
@@ -206,11 +214,11 @@ $('editor').onsubmit=e=>{
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;active=b.dataset.tab;editingId=null;render();restoreDraft()};
 $('clearForm').onclick=clearForm;$('cancelEdit').onclick=clearForm;
 function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function exportData(kind,language){const rows=db[kind].map(x=>{const y={...x};if(kind!=='skin'){if(language==='en')y.deskripsi=y.deskripsi_en||'';delete y.deskripsi_en;}return y});return rows}
+function exportData(kind,language){const rows=db[kind].map(x=>{const y={...x};const mode=y.galeri_mode;const urls=galleryList(y.galeri_urls);delete y.galeri_mode;delete y.galeri_urls;if(mode!=='on'||!urls.length)delete y.galeri;else y.galeri=urls;if(kind!=='skin'){if(language==='en')y.deskripsi=y.deskripsi_en||'';delete y.deskripsi_en;}return y});return rows}
 $('downloadOne').onclick=()=>download(FILES[active],exportData(active,'id'));
 $('downloadEnglish').onclick=()=>{if(active==='skin'){$('status').textContent='Skin hanya memiliki file Indonesia.';return}download(EN_FILES[active],exportData(active,'en'))};
 $('downloadAll').onclick=()=>{const jobs=[['skins.json',exportData('skin','id')],['addons.json',exportData('addon','id')],['addons-en.json',exportData('addon','en')],['games.json',exportData('games','id')],['games-en.json',exportData('games','en')]];jobs.forEach(([name,data],i)=>setTimeout(()=>download(name,data),i*350))};
-$('copyJson').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(db[active],null,2));$('status').textContent='JSON berhasil disalin.'}catch{$('status').textContent='Clipboard tidak tersedia di browser ini.'}};
+$('copyJson').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(exportData(active,'id'),null,2));$('status').textContent='JSON berhasil disalin.'}catch{$('status').textContent='Clipboard tidak tersedia di browser ini.'}};
 $('importFile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw Error('Root JSON harus berupa array [].');
@@ -219,8 +227,8 @@ $('importFile').onchange=async e=>{
  if(invalid>=0)throw Error('Struktur item nomor '+(invalid+1)+' tidak cocok. Wajib ada: '+required.join(', '));
  if(!confirm(`Ganti isi ${active==='skin'?FILES[active]:FILES[active]+' ID/EN'} dengan ${parsed.length} item dari file ini?`))return;
  const isEnglish=/-en\.json$/i.test(file.name);
- if(active!=='skin' && isEnglish){const byId=new Map(db[active].map(x=>[String(x.id),x]));parsed.forEach(x=>{const target=byId.get(String(x.id));if(target)target.deskripsi_en=x.deskripsi||'';else db[active].push({...x,deskripsi:'',deskripsi_en:x.deskripsi||''});});}
- else db[active]=parsed.map(x=>active!=='skin'?({...x,deskripsi_en:x.deskripsi_en||''}):x);
+ if(active!=='skin' && isEnglish){const byId=new Map(db[active].map(x=>[String(x.id),x]));parsed.forEach(x=>{const target=byId.get(String(x.id));if(target)target.deskripsi_en=x.deskripsi||'';else db[active].push({...x,deskripsi:'',deskripsi_en:x.deskripsi||'',galeri_mode:Array.isArray(x.galeri)&&x.galeri.length?'on':'off',galeri_urls:Array.isArray(x.galeri)?x.galeri.join('\n'):''});});}
+ else db[active]=parsed.map(x=>{const y=active!=='skin'?({...x,deskripsi_en:x.deskripsi_en||''}):{...x};if(Array.isArray(y.galeri)&&y.galeri.length){y.galeri_mode='on';y.galeri_urls=y.galeri.join('\n')}else{y.galeri_mode='off';y.galeri_urls=''}return y});
  persist();$('status').textContent=`Impor berhasil: ${parsed.length} item dari ${file.name}.`;
  }catch(err){alert('Impor gagal: '+err.message)}finally{e.target.value=''}
 };
