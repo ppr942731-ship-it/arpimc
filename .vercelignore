@@ -1,1 +1,6 @@
-# Katalog JSON dikirim sebagai file statis agar endpoint publik tetap tersedia.
+# Catalog sumber tetap ada di GitHub untuk API server,
+# tetapi jangan ikut dikirim sebagai file statis ke deployment Vercel.
+data.json
+skins.json
+addons.json
+games.json
