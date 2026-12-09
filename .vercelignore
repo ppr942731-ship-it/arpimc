@@ -1,6 +1,2 @@
-# Catalog sumber tetap ada di GitHub untuk API server,
-# tetapi jangan ikut dikirim sebagai file statis ke deployment Vercel.
-data.json
-skins.json
-addons.json
-games.json
+# Katalog JSON harus ikut dikirim ke deployment Vercel agar perubahan manual
+# pada skins.json, addons.json, games.json, dan data.json langsung dibaca website.
