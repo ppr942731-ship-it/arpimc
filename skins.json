@@ -998,5 +998,29 @@
     "link_download": "https://www.mediafire.com/file/si9ebk2s7mhalnq/FREE+SKIN+LEVII.png/file",
     "deskripsi": "Credit by Levi",
     "tanggal_upload": "9 des 2026"
+  },
+  {
+    "id": 101,
+    "slug": "skin-cowok-cr-ferza-101",
+    "tag": "SKIN COWOK | CR FERZA",
+    "kategori": "cowok",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-09-30d60725-faa0-47e7-94db-827758b63967.jpg",
+    "link_download": "https://www.mediafire.com/file/y6uxh6hptz39aeo/136526.png/file",
+    "deskripsi": "Credit by ferza",
+    "tanggal_upload": "9 des 2026"
+  },
+  {
+    "id": 102,
+    "slug": "skin-cowok-cr-ferza-102",
+    "tag": "SKIN COWOK | CR FERZA",
+    "kategori": "cowok",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-09-30d60725-faa0-47e7-94db-827758b63967.jpg",
+    "link_download": "https://www.mediafire.com/file/y6uxh6hptz39aeo/136526.png/file",
+    "deskripsi": "Credit by ferza",
+    "tanggal_upload": "9 des 2026",
+    "galeri": [
+      "https://cdn.phototourl.com/member/2026-12-09-1a4b692f-269b-446d-8c8b-5daf6f868e6c.jpg",
+      "https://cdn.phototourl.com/member/2026-12-09-44b4d2b6-c7c4-40e6-8308-aea00e6bbcb5.jpg"
+    ]
   }
 ]
