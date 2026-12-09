@@ -181,6 +181,24 @@ async function writeGithubFile(file, items) {
   return writeGithubTextFile(file, `${JSON.stringify(items, null, 2)}\n`, `Update ${file} from ArpiMC owner panel`);
 }
 
+function mergeCatalogItems(existing, incoming) {
+  if (!Array.isArray(existing) || !Array.isArray(incoming) || incoming.some(item => !item || typeof item !== 'object' || Array.isArray(item))) throw new Error('Item katalog harus berupa object JSON.');
+  const merged = [...existing];
+  const positions = new Map();
+  for (let index = 0; index < merged.length; index += 1) {
+    const item = merged[index];
+    const key = item && (item.id !== undefined ? `id:${item.id}` : item.slug ? `slug:${item.slug}` : null);
+    if (key) positions.set(key, index);
+  }
+  let added = 0, updated = 0;
+  for (const item of incoming) {
+    const key = item.id !== undefined ? `id:${item.id}` : item.slug ? `slug:${item.slug}` : null;
+    if (key && positions.has(key)) { merged[positions.get(key)] = item; updated += 1; }
+    else { positions.set(key || `index:${merged.length}`, merged.length); merged.push(item); added += 1; }
+  }
+  return { items: merged, added, updated };
+}
+
 async function syncFallbackData() {
   const [skins, addons, games, siteData] = await Promise.all(CATALOG_FILES.map(readGithubFile));
   const content = `/* Local fallback: used only when a JSON endpoint is unavailable. */\nwindow.ARPIMC_FALLBACK_DATA=${JSON.stringify({ skins: skins.items, addons: addons.items, games: games.items, siteData: siteData.items }, null, 0)};\n`;
@@ -193,4 +211,4 @@ async function syncFallbackData() {
   return { changed: true, file: FALLBACK_FILE };
 }
 
-module.exports = { ALLOWED_FILES, body, calculatorCodeMatches, clearAttempts, clearSession, env, failedAttempts, passwordMatches, send, sessionToken, setAttemptCookie, setSession, setUnlock, syncFallbackData, unlockToken, validSession, validUnlock, readGithubFile, readGithubTextFile, writeGithubFile };
+module.exports = { ALLOWED_FILES, body, calculatorCodeMatches, clearAttempts, clearSession, env, failedAttempts, mergeCatalogItems, passwordMatches, send, sessionToken, setAttemptCookie, setSession, setUnlock, syncFallbackData, unlockToken, validSession, validUnlock, readGithubFile, readGithubTextFile, writeGithubFile };

@@ -1,4 +1,4 @@
-const { ALLOWED_FILES, body, readGithubFile, readGithubTextFile, send, syncFallbackData, validSession, writeGithubFile } = require('../_owner');
+const { ALLOWED_FILES, body, mergeCatalogItems, readGithubFile, readGithubTextFile, send, syncFallbackData, validSession, writeGithubFile } = require('../_owner');
 const { rateLimit, requireAllowedOrigin } = require('../_security');
 
 function validPayload(file, items) {
@@ -26,9 +26,23 @@ module.exports = async (req, res) => {
     }
     if (req.method === 'POST') {
       const input = await body(req);
-      if (input.action !== 'sync-fallback') return send(res, 400, { error: 'Aksi owner tidak valid.' });
-      const result = await syncFallbackData();
-      return send(res, 200, { ok: true, fallback: result });
+      if (input.action === 'sync-fallback') {
+        const result = await syncFallbackData();
+        return send(res, 200, { ok: true, fallback: result });
+      }
+      if (input.action !== 'append') return send(res, 400, { error: 'Aksi owner tidak valid.' });
+      const file = String(input.file || '');
+      const incoming = Array.isArray(input.items) ? input.items : [input.items];
+      if (!ALLOWED_FILES.has(file) || file === 'data.json' || !incoming.length || incoming.length > 100 || incoming.some(item => !item || typeof item !== 'object' || Array.isArray(item))) return send(res, 400, { error: 'Append hanya menerima 1-100 object JSON untuk katalog.' });
+      const current = await readGithubFile(file);
+      const merged = mergeCatalogItems(current.items, incoming);
+      await writeGithubFile(file, merged.items);
+      let fallback;
+      try { fallback = await syncFallbackData(); } catch (error) {
+        console.error('[owner/assets:fallback]', error);
+        return send(res, 502, { error: `Asset tersimpan, tetapi fallback gagal disinkronkan. ${error.message}`, file, fallbackSynced: false, added: merged.added, updated: merged.updated });
+      }
+      return send(res, 200, { ok: true, file, added: merged.added, updated: merged.updated, total: merged.items.length, fallback });
     }
     if (req.method !== 'PUT') return send(res, 405, { error: 'Method not allowed' });
     const input = await body(req);
