@@ -11,6 +11,7 @@ on:
       - '.github/workflows/generate-previews.yml'
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: social-preview-generator
   cancel-in-progress: false
@@ -44,14 +45,29 @@ jobs:
           PY
       - name: Generate or update preview pages
         run: python generate-previews.py
-      - name: Commit generated previews when changed
+      - name: Commit generated previews through an automation branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ -n "$(git status --porcelain share/ fallback-data.js)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add share/ fallback-data.js
             git commit -m "Sync fallback data and social preview pages"
-            git push
+            branch="automation/catalog-sync-${GITHUB_RUN_ID}"
+            git push origin "HEAD:${branch}"
+            pr_url=$(gh pr create \
+              --repo "${GITHUB_REPOSITORY}" \
+              --base main \
+              --head "${branch}" \
+              --title "Sync catalog fallback and social previews" \
+              --body "Automated catalog sync from ${GITHUB_SHA}." \
+              2>/dev/null || true)
+            if [[ -z "${pr_url}" ]]; then
+              pr_url=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${branch}" --json url --jq '.[0].url')
+            fi
+            test -n "${pr_url}"
+            gh pr merge "${pr_url}" --repo "${GITHUB_REPOSITORY}" --squash --delete-branch
           else
             echo "Preview pages are already up to date."
           fi
