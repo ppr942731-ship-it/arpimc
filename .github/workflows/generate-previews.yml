@@ -56,18 +56,17 @@ jobs:
             git commit -m "Sync fallback data and social preview pages"
             branch="automation/catalog-sync-${GITHUB_RUN_ID}"
             git push origin "HEAD:${branch}"
-            pr_url=$(gh pr create \
-              --repo "${GITHUB_REPOSITORY}" \
-              --base main \
-              --head "${branch}" \
-              --title "Sync catalog fallback and social previews" \
-              --body "Automated catalog sync from ${GITHUB_SHA}." \
-              2>/dev/null || true)
-            if [[ -z "${pr_url}" ]]; then
-              pr_url=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${branch}" --json url --jq '.[0].url')
-            fi
-            test -n "${pr_url}"
-            gh pr merge "${pr_url}" --repo "${GITHUB_REPOSITORY}" --squash --delete-branch
+            pr_number=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" \
+              -X POST \
+              -f title='Sync catalog fallback and social previews' \
+              -f head="${branch}" \
+              -f base=main \
+              -f body="Automated catalog sync from ${GITHUB_SHA}." \
+              --jq '.number')
+            gh api "repos/${GITHUB_REPOSITORY}/pulls/${pr_number}/merge" \
+              -X PUT \
+              -f merge_method=squash \
+              --jq '.merged'
           else
             echo "Preview pages are already up to date."
           fi
