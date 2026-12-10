@@ -42,13 +42,41 @@
     }
   ],
   "system_paths": [
-    {"nama":"Beranda","link":"https://arpimc.zone.id/","keterangan":"Halaman utama ArpiMC Zone"},
-    {"nama":"Koleksi Skin","link":"https://arpimc.zone.id/skin","keterangan":"Katalog skin Minecraft"},
-    {"nama":"Koleksi Addon","link":"https://arpimc.zone.id/addon","keterangan":"Katalog addon dan resource pack"},
-    {"nama":"Koleksi Game","link":"https://arpimc.zone.id/game","keterangan":"Halaman game pilihan"},
-    {"nama":"Tools","link":"https://arpimc.zone.id/tools","keterangan":"Alat bantu dan utilitas Minecraft"},
-    {"nama":"Info","link":"https://arpimc.zone.id/info","keterangan":"Panduan dan informasi ArpiMC Zone"},
-    {"nama":"Panduan Instalasi Addon","link":"https://arpimc.zone.id/panduan-addon.html","keterangan":"Panduan memasang addon Minecraft Bedrock"}
+    {
+      "nama": "Beranda",
+      "link": "https://arpimc.zone.id/",
+      "keterangan": "Halaman utama ArpiMC Zone"
+    },
+    {
+      "nama": "Koleksi Skin",
+      "link": "https://arpimc.zone.id/skin",
+      "keterangan": "Katalog skin Minecraft"
+    },
+    {
+      "nama": "Koleksi Addon",
+      "link": "https://arpimc.zone.id/addon",
+      "keterangan": "Katalog addon dan resource pack"
+    },
+    {
+      "nama": "Koleksi Game",
+      "link": "https://arpimc.zone.id/game",
+      "keterangan": "Halaman game pilihan"
+    },
+    {
+      "nama": "Tools",
+      "link": "https://arpimc.zone.id/tools",
+      "keterangan": "Alat bantu dan utilitas Minecraft"
+    },
+    {
+      "nama": "Info",
+      "link": "https://arpimc.zone.id/info",
+      "keterangan": "Panduan dan informasi ArpiMC Zone"
+    },
+    {
+      "nama": "Panduan Instalasi Addon",
+      "link": "https://arpimc.zone.id/panduan-addon.html",
+      "keterangan": "Panduan memasang addon Minecraft Bedrock"
+    }
   ],
   "dukungan": [
     {
@@ -76,8 +104,8 @@
       "Game pilihan",
       "Tools pendukung"
     ],
-    "content": "Di bagian Skin, pengunjung dapat menjelajahi koleksi berdasarkan kategori dan membuka pratinjau gambar sebelum mengunduh. Bagian Addon menampilkan addon, pack, shader, dan UI dengan gambar landscape serta halaman detail. Bagian Game berisi permainan yang dapat dibuka melalui pemutar halaman; kategori Tools memiliki halaman terpisah di /tools. Setiap item yang mendukungnya juga dapat dibagikan melalui WhatsApp menggunakan tautan halaman item.",
-    "policy": "ArpiMC Zone berupaya menjaga navigasi yang jelas dan menyertakan informasi yang tersedia dari setiap item. File, tautan unduhan, kompatibilitas versi, dan layanan eksternal dikelola oleh sumber masing-masing sehingga dapat berubah sewaktu-waktu. Periksa keterangan item sebelum memasang atau menggunakan file.",
+    "content": "Di bagian Skin, pengunjung dapat menjelajahi koleksi berdasarkan kategori dan membuka pratinjau gambar sebelum mengunduh. Bagian Addon menampilkan addon, pack, shader, dan UI dengan gambar landscape serta halaman detail. Bagian Game berisi permainan yang dapat dibuka melalui pemutar halaman; kategori Tools memiliki halaman terpisah di /tools. ArpiMC Zone mengumpulkan konten dari berbagai sumber dan menyusunnya dalam satu tempat agar lebih mudah ditemukan dan diakses. Sumber konten dapat berasal dari saluran komunitas, YouTube, TikTok, dan berbagai platform lainnya.",
+    "policy": "ArpiMC Zone hanya membagikan dan merapikan informasi serta tautan yang tersedia dari sumber masing-masing. Jika suatu tautan atau file tidak dapat dibuka, masalah tersebut mungkin berasal dari platform atau pemilik sumbernya. Kami tidak mengelola layanan eksternal tersebut, sehingga tautan, file, dan ketersediaannya dapat berubah sewaktu-waktu. Periksa keterangan item dan sumbernya sebelum memasang atau menggunakan file.",
     "disclaimer": "ArpiMC Zone merupakan proyek komunitas independen. Situs ini tidak berafiliasi dengan, disponsori oleh, atau didukung secara resmi oleh Mojang Studios maupun Microsoft. Minecraft adalah merek dagang dari pemiliknya."
   },
   "tutorial": [
