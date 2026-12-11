@@ -86,6 +86,10 @@
   ],
   "rewrites": [
     {
+      "source": "/h/artikel",
+      "destination": "/h/artikel/index.html"
+    },
+    {
       "source": "/artikel/f/:file",
       "destination": "/artikel/f/:file/index.html"
     },

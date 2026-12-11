@@ -138,7 +138,7 @@ def load_items(filename, kind):
 
 def write_sitemap(items_by_kind):
     """Write a public URL + image sitemap for Google and other crawlers."""
-    routes = ['', 'skin', 'addon', 'game', 'tools', 'info', 'artikel/f/manus-agenst-lisence']
+    routes = ['', 'skin', 'addon', 'game', 'tools', 'info', 'artikel/f/manus-agenst-lisence', 'artikel/f/cara-pasang-koleksi-arpimc', 'h/artikel']
     entries = []
     for route in routes:
         loc = f'{SITE}/{route}' if route else f'{SITE}/'
