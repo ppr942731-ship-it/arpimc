@@ -1,10 +1,11 @@
-const CACHE = 'arpimc-zone-categories-preview-v16';
+const CACHE = 'arpimc-zone-categories-preview-v17';
 
 const CORE = [
   '/',
   '/index.html',
   '/style.css',
   '/script.js',
+  '/rules.js',
   '/wa-template.js',
   '/owner-panel.js',
   '/preview.js',
