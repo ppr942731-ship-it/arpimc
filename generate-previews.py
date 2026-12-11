@@ -138,7 +138,7 @@ def load_items(filename, kind):
 
 def write_sitemap(items_by_kind):
     """Write a public URL + image sitemap for Google and other crawlers."""
-    routes = ['', 'skin', 'addon', 'game', 'tools', 'info']
+    routes = ['', 'skin', 'addon', 'game', 'tools', 'info', 'artikel/f/manus-agenst-lisence']
     entries = []
     for route in routes:
         loc = f'{SITE}/{route}' if route else f'{SITE}/'
@@ -160,7 +160,9 @@ def write_sitemap(items_by_kind):
     content += '\n</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(content, encoding='utf-8')
     (ROOT / 'robots.txt').write_text(
-        'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /panel-owner\n'
+        'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /panel-owner\n\n'
+        'User-agent: Googlebot\nAllow: /\nDisallow: /api/\nDisallow: /panel-owner\n\n'
+        'User-agent: Googlebot-Image\nAllow: /\nDisallow: /api/\nDisallow: /panel-owner\n'
         f'Sitemap: {SITE}/sitemap.xml\n',
         encoding='utf-8',
     )

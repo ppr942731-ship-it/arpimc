@@ -2,4 +2,14 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /panel-owner
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /panel-owner
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /api/
+Disallow: /panel-owner
 Sitemap: https://arpimc.zone.id/sitemap.xml
