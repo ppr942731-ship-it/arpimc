@@ -192,7 +192,15 @@ html::-webkit-scrollbar-thumb:active{background:var(--primary2)}
 .catalog-ticker:hover .catalog-ticker-track,.catalog-ticker:focus-within .catalog-ticker-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.catalog-ticker-track{animation:none}.catalog-ticker-window{mask-image:none;-webkit-mask-image:none}}
 @media(max-width:480px){.catalog-ticker{width:calc(100% - 20px);margin-top:8px;min-height:36px;border-radius:10px}.catalog-ticker-label{padding:0 9px;font-size:9px}.catalog-ticker-group span{font-size:10px;padding-inline:16px}}
-/* Liquid Glass memakai header fixed; beri ruang agar ticker tidak tertutup header. */
 [data-theme="liquid"] .catalog-ticker{position:relative;z-index:21;margin-top:82px;background:rgba(20,20,22,.62);border-color:rgba(255,255,255,.2);box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 [data-theme="liquid"] .catalog-ticker-track{animation-duration:22s;transform:translate3d(0,0,0)}
 @media(max-width:700px){[data-theme="liquid"] .catalog-ticker{margin-top:78px}}
+.site-header{height:auto;min-height:68px;display:flex;flex-direction:column;align-items:stretch;padding:0}
+.site-header-main{width:100%;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1050px)/2))}
+.catalog-ticker{margin:0 auto 10px;animation:none}
+.catalog-ticker-track{animation-duration:52s}
+[data-theme="liquid"] .site-header{height:auto;min-height:0;padding:0 0 10px}
+[data-theme="liquid"] .site-header-main{height:54px;padding:0 12px}
+[data-theme="liquid"] .catalog-ticker{margin:0 auto;width:calc(100% - 24px);z-index:1}
+[data-theme="liquid"] .catalog-ticker-track{animation-duration:52s}
+@media(max-width:480px){.site-header-main{height:64px;padding-inline:12px}.catalog-ticker{margin-bottom:8px}}
