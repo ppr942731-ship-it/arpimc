@@ -2726,5 +2726,60 @@
     "versi": "1.26+",
     "ukuran": "5.1 mb",
     "tanggal_upload": "10 des 2026"
+  },
+  {
+    "id": 249,
+    "nama": "Cat miner",
+    "kategori": "pack",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-10-fe4e228f-aac5-4db7-bdb7-aa14845d9dc1.jpg",
+    "link_download": "https://www.mediafire.com/file/7tbs6g9oepcsl7x/Cat_Miner_1.mcpack/file",
+    "deskripsi": "Cat Miner adalah resource pack Minecraft dengan tema kucing yang menghadirkan sentuhan lucu pada pengalaman menambang. Tambahkan nuansa kucing yang menggemaskan ke dunia Minecraft dan nikmati tampilan visual yang unik!",
+    "versi": "1.26+",
+    "ukuran": "4.01 mb",
+    "tanggal_upload": "10 des 2026"
+  },
+  {
+    "id": 250,
+    "nama": "Breathr",
+    "kategori": "addon",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-11-e4dd771d-357e-4cf1-925b-9f69644155e2.jpg",
+    "link_download": "https://www.mediafire.com/file/7jbjbf41en793wz/Breathe_Add-On_v1_(addon).mcaddon/file",
+    "deskripsi": "Breathe adalah add-on yang membuat dunia Minecraft terasa lebih hidup dengan lebih dari 100 fitur dan 800 detail. Nikmati ombak realistis, daun 3D yang bergoyang, sistem angin dan cuaca berdasarkan bioma, awan kustom, lebih dari 800 suara alam dan gua, tanaman interaktif, jejak langkah, kehidupan air, kabut, aurora, hujan meteor, makhluk latar, serta efek portal dan gua yang lebih menarik. Dilengkapi Breathe Journal, 3 preset, dukungan Vibrant Visuals, dan kompatibilitas multiplayer.",
+    "versi": "1.26+",
+    "ukuran": "25.43 mb",
+    "tanggal_upload": "11 des 2026"
+  },
+  {
+    "id": 251,
+    "nama": "Christmas Ultimate",
+    "kategori": "addon",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-11-5e5ddd95-f21d-4fcb-9cc0-12f36b6a78d3.jpg",
+    "link_download": "https://www.mediafire.com/file/ukq9uqyh7pdyg2g/Christmas_Ultimate_Add-On_(addon).mcaddon/file",
+    "deskripsi": "Christmas Ultimate adalah add-on yang menghadirkan suasana Natal ke dunia Minecraft. Bangun portal salju untuk memasuki Dimensi Gingerbread, jelajahi tujuh bioma permen, temui berbagai mob kustom dan hewan peliharaan yang dapat dijinakkan. Kumpulkan perlengkapan dan makanan bertema Natal, serta bangun berbagai dekorasi menggunakan lebih dari 130 dekorasi Natal dan blok kustom interaktif.",
+    "versi": "1.26+",
+    "ukuran": "14.40 MB",
+    "tanggal_upload": "11 des 2026"
+  },
+  {
+    "id": 252,
+    "nama": "Swap Mob",
+    "kategori": "addon",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-11-7a2d0941-3b1a-43f9-9c54-dd188f2bcfb7.jpg",
+    "link_download": "https://www.mediafire.com/file/l57fqimls7131xj/SWAP_MOBS_Add-On_1.0_(addon).mcaddon/file",
+    "deskripsi": "Swap Mob adalah add-on yang memungkinkan pemain menciptakan makhluk baru dengan menggabungkan drop dari mob vanilla untuk menghasilkan hibrida yang kuat. Lawan berbagai makhluk baru dan kumpulkan loot kustom melalui sistem fusi mob. Temukan lebih dari 20 mob hibrida unik, lebih dari 20 senjata dan loot eksklusif, serta nikmati mekanik pertarungan baru dengan kemampuan spesial.",
+    "versi": "1.26+",
+    "ukuran": "5.05 MB",
+    "tanggal_upload": "11 des 2026"
+  },
+  {
+    "id": 253,
+    "nama": "Better Physics",
+    "kategori": "addon",
+    "gambar": "https://cdn.phototourl.com/member/2026-12-11-d3591970-c296-4a9c-842b-f8c3b64473f8.jpg",
+    "link_download": "https://www.mediafire.com/file/e74wrbcxfo00use/better-physics-v2.2.2.mcaddon/file",
+    "deskripsi": "Better Physics adalah add-on yang meningkatkan sistem fisika mob agar permainan terasa lebih realistis dan imersif. Nikmati perilaku fisik mob yang lebih baik serta pengalaman baru saat menjelajahi dunia Minecraft, baik ketika menjelajah, membangun, maupun bertahan hidup. Add-on ini dirancang khusus untuk Minecraft Bedrock Edition.",
+    "versi": "1.26+",
+    "ukuran": "3.6 MB",
+    "tanggal_upload": "11 des 2026"
   }
-    ]
+]
