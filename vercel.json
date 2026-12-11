@@ -73,9 +73,22 @@
           "value": "no-cache, no-store, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/artikel/f/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/artikel/f/:file",
+      "destination": "/artikel/f/:file/index.html"
+    },
     {
       "source": "/",
       "has": [
