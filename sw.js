@@ -1,4 +1,4 @@
-const CACHE = 'arpimc-zone-categories-preview-v15';
+const CACHE = 'arpimc-zone-categories-preview-v16';
 
 const CORE = [
   '/',
@@ -96,7 +96,7 @@ self.addEventListener('fetch', event => {
   }
 
   if (isCss) {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(networkFirst(request));
     return;
   }
 
