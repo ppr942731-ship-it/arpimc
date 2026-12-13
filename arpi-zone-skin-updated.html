@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArpiMC ZONE - Download Skin Minecraft Gratis</title>
+  <style>
+    :root {
+      --bg1: #F0F0F0; --bg2: #D0E8FF; --card: #FFFFFF; /* DEFAULT PUTIH */
+      --border: #0066FF; --text: black; --muted: #555;
+    }
+    body.dark { /* TEMA GELAP JADI NOMOR 2 */
+      --bg1: #0A0A0A; --bg2: #001A33; --card: #1A1A1A;
+      --border: #00FF88; --text: white; --muted: #aaa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body { background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%); color: var(--text); transition: 0.3s; }
+
+    nav { background: var(--card); border-bottom: 2px solid var(--border); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99; }
+    nav h2 { color: var(--border); }
+   .theme-btn { background: none; border: 2px solid var(--border); border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer; color: var(--border); }
+
+   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+   .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px; text-align: center; }
+   .stat-box h3 { color: var(--border); font-size: 2em; }
+   .stat-box p { color: var(--muted); font-size: 0.9em; }
+
+    header { text-align: center; padding: 30px 20px; }
+    h1 { color: var(--border); font-size: 2.5em; }
+   .subtitle { color: var(--muted); margin-top: 5px; }
+
+   .section-title { padding: 0 20px; margin: 20px 0 10px; color: var(--border); font-size: 1.3em; }
+   .slider { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 20px; }
+   .slider::-webkit-scrollbar { display: none; }
+   .card { background: var(--card); border: 2px solid var(--border); border-radius: 15px; padding: 15px; text-align: center; min-width: 260px; scroll-snap-align: start; flex-shrink: 0; transition: 0.3s; }
+   .card:hover { transform: scale(1.03); box-shadow: 0 0 20px var(--border); }
+   .tag { background: var(--border); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+   .card img { width: 100%; max-width: 250px; border-radius: 10px; height: 350px; object-fit: cover; background: #eee; margin: 10px auto; display: block; }
+   .btn { display: block; background: linear-gradient(90deg, #0066FF, #00FF88); color: white; padding: 12px 0; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 12px; width: 100%; cursor: pointer; }
+   .download-count { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+   .qa-item { margin-bottom: 12px; max-width: 800px; margin: 0 auto 12px; padding: 0 20px; }
+   .qa-q { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--border); padding: 15px; text-align: left; font-weight: bold; border-radius: 10px; cursor: pointer; font-size: 1em; }
+   .qa-a { background: var(--card); padding: 0 15px; max-height: 0; overflow: hidden; transition: 0.3s ease; border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0 0 10px 10px; }
+   .qa-a p { padding: 15px 0; color: var(--muted); }
+   .qa-item.active .qa-a { max-height: 200px; }
+
+    footer { text-align: center; padding: 20px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 30px; }
+  </style>
+</head>
+<body class="light"> <!-- DEFAULTNYA LIGHT -->
+
+  <nav>
+    <h2>ArpiMC ZONE</h2>
+    <button class="theme-btn" onclick="toggleTheme()">🎨</button>
+  </nav>
+
+  <div class="stats">
+    <div class="stat-box"><h3 id="totalViews">0</h3><p>Total Views</p></div>
+    <div class="stat-box"><h3>6</h3><p>Kategori</p></div>
+    <div class="stat-box"><h3 id="totalDownloads">0</h3><p>Total Download</p></div>
+  </div>
+
+  <header>
+    <h1>Selamat Datang di ArpiMC ZONE</h1>
+    <p class="subtitle">BOSEN SKIN ITU-ITU AJA? AMBIL GRATIS DI SINI 🗿</p>
+  </header>
+
+  <h3 class="section-title">🔥 Skin Terbaru</h3>
+  <div class="slider">
+    <div class="card" data-id="skin1">
+      <span class="tag">SKIN COWOK | CR FIIN</span>
+      <img src="https://cdn.phototourl.com/member/2026-11-23-08884a3d-a40b-473c-baf8-b545ac6d7995.jpg" alt="Skin">
+      <a href="https://www.mediafire.com/file/bce9a8scineo02y/f3aa3730c589d3bcb421e6778d46d115f5e14342(Copy).png/file" class="btn" onclick="addDownload('skin1')">DOWNLOAD</a>
+      <p class="download-count">Download: <span id="count-skin1">0</span></p>
+    </div>
+    <div class="card" data-id="skin2">
+      <span class="tag">SKIN CEWEK | CR SALL</span>
+      <img src="https://cdn.phototourl.com/member/2026-11-23-6526c8c2-8d0a-404f-9d03-3c5b3abf3cf8.jpg" alt="Skin">
+      <a href="https://www.mediafire.com/file/3gbpxyhxf1umkze/SkinseedSkin_1786091642855.png/file" class="btn" onclick="addDownload('skin2')">DOWNLOAD</a>
+      <p class="download-count">Download: <span id="count-skin2">0</span></p>
+    </div>
+    <div class="card" data-id="skin3">
+      <span class="tag">SKIN PVP | CR ARPI</span>
+      <img src="https://arpihost.lovable.app/f/gxtc76t4.jpg" alt="Skin">
+      <a href="https://www.mediafire.com/file/ewqa0d7rlryjkkp/Skin117.png/file" class="btn" onclick="addDownload('skin3')">DOWNLOAD</a>
+      <p class="download-count">Download: <span id="count-skin3">0</span></p>
+    </div>
+  </div>
+
+  <h3 class="section-title">❓ Q&A - Tanya Jawab</h3>
+  <div class="qa-item">
+    <button class="qa-q">Q: Gimana cara pasang skin di Minecraft PE?</button>
+    <div class="qa-a"><p>A: Download file.png → Buka Minecraft → Profil → Edit Character → Import dari file → Pilih skin nya. Selesai 🗿</p></div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q">Q: Apa skin di ArpiMC ZONE gratis?</button>
+    <div class="qa-a"><p>A: GRATIS 100%. Gak ada paywall, gak ada iklan tipu-tipu.</p></div>
+  </div>
+
+  <footer>
+    <p>© 2026 ArpiMC ZONE. Lebih gacor dari sebelumnya 😎</p>
+  </footer>
+
+<script>
+  // TEMA
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+  }
+
+  // COUNTER VIEWS
+  let views = localStorage.getItem('arpiViews') || 0;
+  views++;
+  localStorage.setItem('arpiViews', views);
+  document.getElementById('totalViews').innerText = views;
+
+  // COUNTER DOWNLOAD
+  let downloads = JSON.parse(localStorage.getItem('arpiDownloads')) || {skin1:0, skin2:0, skin3:0};
+
+  function updateDownloadUI() {
+    let total = 0;
+    for(let id in downloads) {
+      document.getElementById('count-'+id).innerText = downloads[id];
+      total += downloads[id];
+    }
+    document.getElementById('totalDownloads').innerText = total;
+  }
+  updateDownloadUI();
+
+  function addDownload(id) {
+    downloads[id]++;
+    localStorage.setItem('arpiDownloads', JSON.stringify(downloads));
+    updateDownloadUI();
+  }
+
+  // Q&A
+  document.querySelectorAll('.qa-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('active');
+    });
+  });
+</script>
+</body>
+</html>
