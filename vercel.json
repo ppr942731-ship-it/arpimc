@@ -86,6 +86,26 @@
   ],
   "rewrites": [
     {
+      "source": "/h/artikel/pengembangan-artikel-dan-tampilan",
+      "destination": "/h/artikel/pengembangan-artikel-dan-tampilan/index.html"
+    },
+    {
+      "source": "/h/artikel/pengembangan-info",
+      "destination": "/h/artikel/pengembangan-info/index.html"
+    },
+    {
+      "source": "/h/artikel/pengembangan-game-dan-tools",
+      "destination": "/h/artikel/pengembangan-game-dan-tools/index.html"
+    },
+    {
+      "source": "/h/artikel/pengembangan-koleksi-addon",
+      "destination": "/h/artikel/pengembangan-koleksi-addon/index.html"
+    },
+    {
+      "source": "/h/artikel/pengembangan-koleksi-skin",
+      "destination": "/h/artikel/pengembangan-koleksi-skin/index.html"
+    },
+    {
       "source": "/h/artikel/sejarah-arpimc-zone",
       "destination": "/h/artikel/sejarah-arpimc-zone/index.html"
     },
