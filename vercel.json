@@ -30,6 +30,24 @@
       ]
     },
     {
+      "source": "/artikel.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/artikel.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/sw-artikel.js",
       "headers": [
         {
@@ -94,6 +112,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/h/artikel/kenapa-artikel-dibuat",
+      "destination": "/h/artikel/kenapa-artikel-dibuat/index.html"
+    },
     {
       "source": "/h/artikel/pengembangan-artikel-dan-tampilan",
       "destination": "/h/artikel/pengembangan-artikel-dan-tampilan/index.html"

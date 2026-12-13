@@ -1,9 +1,11 @@
-const CACHE = 'arpimc-zone-artikel-v1';
+const CACHE = 'arpimc-zone-artikel-v2';
 const CORE = [
   '/h/artikel',
   '/h/artikel/index.html',
   '/icon-arpimc-zone.png',
   '/rules.js',
+  '/artikel.css',
+  '/artikel.js',
   '/sw-artikel.js'
 ];
 
@@ -58,7 +60,8 @@ self.addEventListener('fetch', event => {
 
   const isArticleNavigation = request.mode === 'navigate';
   const isArticleScript = url.pathname.endsWith('.js');
-  if (isArticleNavigation || isArticleScript) {
+  const isArticleStyle = url.pathname.endsWith('.css');
+  if (isArticleNavigation || isArticleScript || isArticleStyle) {
     event.respondWith(networkFirst(request));
     return;
   }
