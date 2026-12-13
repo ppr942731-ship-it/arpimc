@@ -86,6 +86,10 @@
   ],
   "rewrites": [
     {
+      "source": "/h/artikel/sejarah-arpimc-zone",
+      "destination": "/h/artikel/sejarah-arpimc-zone/index.html"
+    },
+    {
       "source": "/h/artikel/cabang-naungan",
       "destination": "/h/artikel/cabang-naungan/index.html"
     },
