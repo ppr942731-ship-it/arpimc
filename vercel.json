@@ -86,6 +86,10 @@
   ],
   "rewrites": [
     {
+      "source": "/h/artikel/cabang-naungan",
+      "destination": "/h/artikel/cabang-naungan/index.html"
+    },
+    {
       "source": "/h/artikel/naungan",
       "destination": "/h/artikel/naungan/index.html"
     },
