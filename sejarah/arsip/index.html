@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arsip Tanggal ArpiMC Zone | Sejarah</title>
+  <meta name="description" content="Arsip perkembangan ArpiMC Zone berdasarkan tanggal dan snapshot koleksi yang tercatat.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://arpimc.zone.id/sejarah/arsip/">
+  <style>
+    :root{--bg:#eef6ff;--surface:#fff;--text:#182033;--muted:#64748b;--primary:#0668ef;--border:#dbe8fb;--shadow:0 12px 40px #0b65cc16}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eaf4ff,#fff 55%,#eef6ff);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif;padding:24px 16px 48px}main{width:min(760px,100%);margin:auto}.brand{display:flex;align-items:center;gap:10px;color:var(--primary);font-weight:800;margin-bottom:22px}.brand img{width:40px;height:40px;border-radius:12px}.card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:clamp(22px,5vw,44px)}.eyebrow{color:var(--primary);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.card h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:10px 0}.card h2{font-size:20px;margin:26px 0 8px}.muted{color:var(--muted)}.visitor{display:inline-flex;align-items:center;gap:8px;margin:8px 0 18px;padding:8px 11px;border:1px solid #b9e5d0;border-radius:999px;background:#effcf5;color:#177245;font-size:12px;font-weight:800}.visitor i{width:8px;height:8px;border-radius:50%;background:#18a66a}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.stat{padding:13px 9px;border:1px solid var(--border);border-radius:12px;background:#f7fbff;text-align:center}.stat strong{display:block;color:var(--primary);font-size:22px}.stat span{color:var(--muted);font-size:11px}.actions,.date-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.button{display:inline-flex;padding:10px 14px;border-radius:10px;background:var(--primary);color:#fff;text-decoration:none;font-size:13px;font-weight:800}.button.secondary{background:#f4f8ff;color:var(--primary);border:1px solid var(--border)}.date-links{padding-top:18px;border-top:1px solid var(--border)}.date-links a{font-size:12px}.note{margin-top:22px;padding:14px;border-left:4px solid var(--primary);border-radius:10px;background:#edf5ff;color:#29476e}.back{display:inline-block;margin-top:22px;color:var(--primary);font-weight:800;text-decoration:none}@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><img src="/icon-arpimc-zone.png" alt="Logo ArpiMC Zone"><span>ArpiMC Zone</span></div>
+    <article class="card" id="archiveCard">
+      <div class="eyebrow">Arsip Pengunjung</div>
+      <h1 id="title">Memuat arsip...</h1>
+      <div class="visitor"><i aria-hidden="true"></i> Mode pengunjung aktif · arsip publik</div>
+      <p class="muted" id="description"></p>
+      <div class="stats"><div class="stat"><strong id="skins">—</strong><span>Skin</span></div><div class="stat"><strong id="addons">—</strong><span>Addon</span></div><div class="stat"><strong id="games">—</strong><span>Game dan Tools</span></div></div>
+      <div class="note" id="note"></div>
+      <div class="actions"><a class="button" href="/cikal-bakal-arpimc-zone.html">Lihat cikal bakal ArpiMC Zone</a><a class="button secondary" href="/h/artikel/sejarah-arpimc-zone">Baca artikel sejarah</a></div>
+      <div class="date-links" id="dateLinks"></div>
+      <a class="back" href="/sejarah">← Kembali ke sejarah ArpiMC Zone</a>
+    </article>
+  </main>
+  <script>
+    const snapshots={
+      '2026-10-24':{label:'24 Oktober 2026',skins:11,addons:5,games:'—',description:'Tahap awal pengembangan ArpiMC Zone sebagai tempat koleksi Skin.',note:'Snapshot awal mencatat 11 Skin dan 5 Addon. Data ini menjadi titik awal perjalanan katalog.'},
+      '2026-10-26':{label:'26 Oktober 2026',skins:14,addons:5,games:2,description:'Koleksi mulai bertambah dan Game mulai tercatat dalam perkembangan awal.',note:'Snapshot ini mencatat 14 Skin, 5 Addon, dan 2 item Game.'},
+      '2026-11-18':{label:'18 November 2026',skins:32,addons:7,games:8,description:'Naungan koleksi mulai semakin luas dan jumlah item bertambah.',note:'Snapshot ini mencatat 32 Skin, 7 Addon, serta 8 item Game dan Tools.'},
+      '2026-11-24':{label:'24 November 2026',skins:60,addons:239,games:8,description:'Perubahan besar pada katalog Addon tercatat dalam arsip perkembangan.',note:'Snapshot ini mencatat 60 Skin, 239 Addon, serta 8 item Game dan Tools.'},
+      '2026-12-11':{label:'11 Desember 2026',skins:101,addons:253,games:8,description:'ArpiMC Zone mendekati struktur koleksi yang digunakan sekarang.',note:'Snapshot ini mencatat 101 Skin, 253 Addon, serta 8 item Game dan Tools.'}
+    };
+    const query=new URLSearchParams(location.search),key=query.get('tanggal')||'2026-10-24',data=snapshots[key]||snapshots['2026-10-24'];
+    document.title=`ArpiMC Zone pada ${data.label} | Sejarah`;
+    document.querySelector('#title').textContent=`ArpiMC Zone pada ${data.label}`;
+    document.querySelector('#description').textContent=data.description;
+    document.querySelector('#skins').textContent=data.skins;
+    document.querySelector('#addons').textContent=data.addons;
+    document.querySelector('#games').textContent=data.games;
+    document.querySelector('#note').textContent=data.note;
+    document.querySelector('#dateLinks').innerHTML=Object.entries(snapshots).map(([date,item])=>`<a class="button secondary" href="/sejarah/arsip/?tanggal=${date}">${item.label}</a>`).join('');
+  </script>
+</body>
+</html>

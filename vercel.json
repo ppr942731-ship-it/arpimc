@@ -131,6 +131,14 @@
   ],
   "rewrites": [
     {
+      "source": "/sejarah",
+      "destination": "/sejarah/index.html"
+    },
+    {
+      "source": "/sejarah/arsip",
+      "destination": "/sejarah/arsip/index.html"
+    },
+    {
       "source": "/h/artikel/kenapa-artikel-dibuat",
       "destination": "/h/artikel/kenapa-artikel-dibuat/index.html"
     },
