@@ -38,6 +38,7 @@ function renderTicker(route){
  const messages=tickerText(route);track.replaceChildren();
  const makeGroup=hidden=>{const group=document.createElement('div');group.className='catalog-ticker-group';if(hidden)group.setAttribute('aria-hidden','true');messages.forEach(text=>{const span=document.createElement('span');span.textContent=text;group.appendChild(span)});return group};
  track.append(makeGroup(false),makeGroup(true));
+ track.style.animation='catalog-ticker-scroll 52s linear infinite';track.style.animationPlayState='running';
 }
 function normalizeType(g){let t=String(g.jenis||g.kategori||g.tipe||'game').toLowerCase();if(['games','game'].includes(t))return'game';if(['tool','tools','alat'].includes(t))return'tools';if(['fun','hiburan'].includes(t))return'fun';return'lain-lain'}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2800)}

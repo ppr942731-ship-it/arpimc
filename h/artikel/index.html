@@ -251,7 +251,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         const scope = location.pathname.startsWith('/h/artikel') ? '/h/artikel' : '/artikel/f';
-        navigator.serviceWorker.register('/sw-artikel.js', { scope }).catch(() => {});
+        navigator.serviceWorker.register('/sw-artikel.js', { scope, updateViaCache: 'none' }).then(registration => registration.update()).catch(() => {});
       });
     }
   </script>

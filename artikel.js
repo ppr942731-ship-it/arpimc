@@ -39,6 +39,8 @@
     const clone = group.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
     track.append(group, clone);
+    track.style.animation = 'article-ticker-scroll 46s linear infinite';
+    track.style.animationPlayState = 'running';
     const back = document.querySelector('.back');
     if (back) back.textContent = copy.back;
     document.querySelectorAll('.related-links strong').forEach(el => { el.textContent = copy.related; });

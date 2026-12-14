@@ -1,4 +1,4 @@
-const CACHE = 'arpimc-zone-categories-preview-v19';
+const CACHE = 'arpimc-zone-categories-preview-v20';
 
 const CORE = [
   '/',
