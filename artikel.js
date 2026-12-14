@@ -1,14 +1,10 @@
 (() => {
-  const key = 'arpimc-article-theme';
   const themes = ['light', 'dark', 'liquid'];
   const labels = {
     id: { theme: 'Tema', language: 'EN', back: '← Kembali ke ArpiMC Zone', ticker: ['Selamat datang di pusat artikel ArpiMC Zone.', 'Baca panduan, sejarah, perkembangan koleksi, dan informasi website dalam satu tempat.'], read: 'Baca artikel', related: 'Baca juga' },
     en: { theme: 'Theme', language: 'ID', back: '← Back to ArpiMC Zone', ticker: ['Welcome to the ArpiMC Zone article center.', 'Read guides, history, collection development, and website information in one place.'], read: 'Read article', related: 'Read also' }
   };
-  const saved = localStorage.getItem(key);
-  const theme = themes.includes(saved) ? saved : 'light';
   document.body.classList.add('article-enhanced');
-  document.body.dataset.articleTheme = theme;
 
   const tools = document.createElement('div');
   tools.className = 'article-tools';
@@ -30,7 +26,8 @@
 
   function render() {
     const copy = labels[lang];
-    themeButton.textContent = `${copy.theme}: ${document.body.dataset.articleTheme === 'light' ? 'Light' : document.body.dataset.articleTheme === 'dark' ? 'Dark' : 'Liquid'}`;
+    const activeTheme = window.getArticleTheme?.() || 'light';
+    themeButton.textContent = `${copy.theme}: ${activeTheme === 'light' ? 'Light' : activeTheme === 'dark' ? 'Dark' : 'Liquid'}`;
     themeButton.setAttribute('aria-label', 'Ganti tema artikel');
     languageButton.textContent = copy.language;
     languageButton.setAttribute('aria-label', lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia');
@@ -48,9 +45,9 @@
     document.querySelectorAll('.link').forEach(el => { el.textContent = copy.read; });
   }
   themeButton.addEventListener('click', () => {
-    const next = themes[(themes.indexOf(document.body.dataset.articleTheme) + 1) % themes.length];
-    document.body.dataset.articleTheme = next;
-    localStorage.setItem(key, next);
+    const activeTheme = window.getArticleTheme?.() || 'light';
+    const next = themes[(themes.indexOf(activeTheme) + 1) % themes.length];
+    window.setArticleTheme?.(next);
     render();
   });
   languageButton.addEventListener('click', () => {
