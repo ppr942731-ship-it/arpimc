@@ -139,6 +139,10 @@
       "destination": "/sejarah/arsip/index.html"
     },
     {
+      "source": "/sejarah/cikal-bakal-arpimc-zone.html",
+      "destination": "/cikal-bakal-arpimc-zone.html"
+    },
+    {
       "source": "/h/artikel/kenapa-artikel-dibuat",
       "destination": "/h/artikel/kenapa-artikel-dibuat/index.html"
     },
