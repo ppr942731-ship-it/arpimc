@@ -155,6 +155,10 @@
       "destination": "/h/artikel/pengembangan-artikel-dan-tampilan/index.html"
     },
     {
+      "source": "/h/artikel/tema-coslo",
+      "destination": "/h/artikel/tema-coslo/index.html"
+    },
+    {
       "source": "/h/artikel/pengembangan-info",
       "destination": "/h/artikel/pengembangan-info/index.html"
     },
