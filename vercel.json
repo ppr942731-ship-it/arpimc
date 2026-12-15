@@ -140,7 +140,11 @@
     },
     {
       "source": "/sejarah/cikal-bakal-arpimc-zone.html",
-      "destination": "/cikal-bakal-arpimc-zone.html"
+      "destination": "/sejarah/mc-skin-galeri/index.html"
+    },
+    {
+      "source": "/sejarah/mc-skin-galeri",
+      "destination": "/sejarah/mc-skin-galeri/index.html"
     },
     {
       "source": "/h/artikel/kenapa-artikel-dibuat",
