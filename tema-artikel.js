@@ -1,5 +1,5 @@
 (() => {
-  const themes = ['light', 'dark', 'liquid'];
+  const themes = ['light', 'dark', 'liquid', 'coslo'];
   const key = 'arpimc-article-theme';
   const initial = localStorage.getItem(key);
   const safeInitial = themes.includes(initial) ? initial : 'light';

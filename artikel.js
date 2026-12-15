@@ -1,5 +1,5 @@
 (() => {
-  const themes = ['light', 'dark', 'liquid'];
+  const themes = ['light', 'dark', 'liquid', 'coslo'];
   const labels = {
     id: { theme: 'Tema', language: 'EN', back: '← Kembali ke ArpiMC Zone', ticker: ['Selamat datang di pusat artikel ArpiMC Zone.', 'Baca panduan, sejarah, perkembangan koleksi, dan informasi website dalam satu tempat.'], read: 'Baca artikel', related: 'Baca juga' },
     en: { theme: 'Theme', language: 'ID', back: '← Back to ArpiMC Zone', ticker: ['Welcome to the ArpiMC Zone article center.', 'Read guides, history, collection development, and website information in one place.'], read: 'Read article', related: 'Read also' }
@@ -27,7 +27,8 @@
   function render() {
     const copy = labels[lang];
     const activeTheme = window.getArticleTheme?.() || 'light';
-    themeButton.textContent = `${copy.theme}: ${activeTheme === 'light' ? 'Light' : activeTheme === 'dark' ? 'Dark' : 'Liquid'}`;
+    const themeName = { light: 'Light', dark: 'Dark', liquid: 'Liquid', coslo: 'Coslo' }[activeTheme] || 'Light';
+    themeButton.textContent = `${copy.theme}: ${themeName}`;
     themeButton.setAttribute('aria-label', 'Ganti tema artikel');
     languageButton.textContent = copy.language;
     languageButton.setAttribute('aria-label', lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia');

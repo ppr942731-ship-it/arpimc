@@ -1,4 +1,4 @@
-const CACHE = 'arpimc-zone-artikel-v4';
+const CACHE = 'arpimc-zone-artikel-v5';
 const CORE = [
   '/h/artikel',
   '/h/artikel/index.html',
