@@ -183,4 +183,24 @@ function renderInfo(){
 document.addEventListener('click',e=>{const tab=e.target.closest('[data-info-tab]');if(tab){state.infoTab=tab.dataset.infoTab;renderInfo()}});
 function setupDownloadButton(){const cfg=state.siteData.unduh_arpimc_zone||{nama:'Unduh ArpiMC Zone',link:'/'};const a=$('#downloadZone');a.textContent='';a.href=cfg.link||'/';a.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 16v4h16v-4"/></svg><span>${esc(state.lang==='en'?t('download'):(cfg.nama||'Unduh ArpiMC Zone'))}</span>`);if(a.dataset.bound==='1')return;a.dataset.bound='1';a.addEventListener('click',async e=>{if(cfg.mode!=='pwa-install')return;e.preventDefault();if(state.installPrompt){state.installPrompt.prompt();const choice=await state.installPrompt.userChoice;state.installPrompt=null;if(choice?.outcome==='accepted')toast('ArpiMC Zone sedang dipasang.');return}toast('Untuk memasang, buka menu browser lalu pilih Tambahkan ke layar utama.');})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e});window.addEventListener('appinstalled',()=>toast('ArpiMC Zone berhasil dipasang.'));
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;window.location.reload()});await registration.update()}catch(error){console.warn('Service Worker gagal diperbarui:',error)}});load();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;window.location.reload()});await registration.update()}catch(error){console.warn('Service Worker gagal diperbarui:',error)}});const catalogSearchInput=$('#catalogSearch');
+catalogSearchInput?.addEventListener('input',()=>{
+ state.catalogSearch=catalogSearchInput.value;
+ renderListing(state.route);
+});
+$('#clearCatalogSearch')?.addEventListener('click',()=>{
+ state.catalogSearch='';
+ renderListing(state.route);
+ catalogSearchInput?.focus();
+});
+$('#catalogSort')?.addEventListener('change',event=>{
+ const value=event.currentTarget.value;
+ state.catalogSort=['default','newest','random'].includes(value)?value:'default';
+ localStorage.setItem(CATALOG_SORT_KEY,state.catalogSort);
+ if(state.catalogSort==='random'){
+  state.catalogRandomSeed=Math.random();
+  localStorage.setItem(CATALOG_SEED_KEY,String(state.catalogRandomSeed));
+ }
+ renderListing(state.route);
+});
+load();
