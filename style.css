@@ -206,3 +206,17 @@ html::-webkit-scrollbar-thumb:active{background:var(--primary2)}
 [data-theme="liquid"] .catalog-ticker{margin:0 auto;width:calc(100% - 24px);z-index:1}
 [data-theme="liquid"] .catalog-ticker-track{animation-duration:52s}
 @media(max-width:480px){.site-header-main{height:64px;padding-inline:12px}.catalog-ticker{margin-bottom:8px}}
+
+
+/* Tema Natal dan panel pengaturan tema dari sisi kanan. */
+[data-theme="christmas"]{--bg:#f3f7f1;--bg-alt:#e8f0e6;--surface:#fffdf8;--text:#173b2c;--muted:#6b7c70;--primary:#b52238;--primary2:#8e192c;--border:rgba(24,94,56,.18);--shadow:0 3px 12px rgba(24,94,56,.08);--shadow2:0 6px 20px rgba(181,34,56,.13)}
+[data-theme="christmas"] body{background-image:radial-gradient(circle at 8% 12%,rgba(24,94,56,.055) 0 1px,transparent 1.8px),radial-gradient(circle at 82% 7%,rgba(181,34,56,.045) 0 1px,transparent 1.8px);background-size:84px 84px,112px 112px;background-attachment:fixed}
+[data-theme="christmas"] .site-header{border-bottom:2px solid #17643d}
+[data-theme="christmas"] .catalog-ticker-label{background:#17643d}
+[data-theme="christmas"] .bottom-nav{border-top-color:rgba(23,100,61,.35)}
+[data-theme="christmas"] .theme-choice[data-theme="christmas"]{border-color:#17643d;box-shadow:inset 3px 0 #17643d}
+.theme-backdrop{align-items:stretch;justify-content:flex-end}
+.theme-panel{width:min(400px,100vw);height:100vh;height:100dvh;max-height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:20px 0 0 20px;box-shadow:-12px 0 36px #0003;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));animation:theme-drawer-in .22s ease-out}
+@keyframes theme-drawer-in{from{transform:translateX(24px);opacity:.85}to{transform:translateX(0);opacity:1}}
+@media(max-width:480px){.theme-panel{width:min(88vw,390px)}}
+@media(prefers-reduced-motion:reduce){.theme-panel{animation:none}}

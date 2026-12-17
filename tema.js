@@ -3,6 +3,8 @@
   const COSLO_KEY = 'arpimc-coslo-settings';
   const COSLO_DB = 'arpimc-coslo-media';
   const COSLO_STORE = 'background';
+  const THEME_KEY = 'arpimc-theme';
+  const CHRISTMAS_TIME_ZONE = 'Asia/Jakarta';
   let cosloDbPromise = null;
   let cosloObjectUrl = '';
   let cosloApplyVersion = 0;
@@ -136,16 +138,44 @@
   };
   function saveCoslo(patch) { try { localStorage.setItem(COSLO_KEY, JSON.stringify({ ...readCoslo(), ...patch })); void window.applyCoslo(); } catch { window.toast?.('Pengaturan Coslo tidak bisa disimpan di perangkat ini.'); } }
 
-  let initialTheme = localStorage.getItem('arpimc-theme') || 'default';
-  if (initialTheme === 'ios') { initialTheme = 'default'; localStorage.setItem('arpimc-theme', initialTheme); }
-  document.documentElement.dataset.theme = initialTheme;
+  const manualThemes = new Set(['default', 'neobrutal', 'dark', 'nori', 'coslo', 'liquid', 'christmas']);
+  function getManualTheme() {
+    let saved = localStorage.getItem(THEME_KEY) || 'default';
+    if (saved === 'ios') { saved = 'default'; localStorage.setItem(THEME_KEY, saved); }
+    return manualThemes.has(saved) ? saved : 'default';
+  }
+  function isChristmasDate(date = new Date()) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: CHRISTMAS_TIME_ZONE, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(date);
+      const month = Number(parts.find(part => part.type === 'month')?.value);
+      const day = Number(parts.find(part => part.type === 'day')?.value);
+      return month === 12 && day === 25;
+    } catch { return date.getMonth() === 11 && date.getDate() === 25; }
+  }
+  function themeForCurrentDate() { return isChristmasDate() ? 'christmas' : getManualTheme(); }
+  function applyThemeForCurrentDate() { document.documentElement.dataset.theme = themeForCurrentDate(); }
+  function millisecondsUntilJakartaMidnight() {
+    const now = Date.now();
+    const jakartaNow = new Date(now + 7 * 60 * 60 * 1000);
+    const nextMidnightUtc = Date.UTC(jakartaNow.getUTCFullYear(), jakartaNow.getUTCMonth(), jakartaNow.getUTCDate() + 1) - 7 * 60 * 60 * 1000;
+    return Math.max(1000, nextMidnightUtc - now + 1000);
+  }
+  function scheduleSeasonalThemeRefresh() {
+    window.setTimeout(() => {
+      applyThemeForCurrentDate();
+      void window.applyCoslo();
+      scheduleSeasonalThemeRefresh();
+    }, millisecondsUntilJakartaMidnight());
+  }
+  applyThemeForCurrentDate();
+  scheduleSeasonalThemeRefresh();
 
   document.addEventListener('DOMContentLoaded', () => {
     window.setupLiquidNavGesture();
     q('#themeOpen')?.addEventListener('click', () => { q('#themePanel')?.classList.remove('hidden'); void window.applyCoslo(); });
     q('#themeClose')?.addEventListener('click', () => q('#themePanel')?.classList.add('hidden'));
     q('#themePanel')?.addEventListener('click', event => { if (event.target.id === 'themePanel') event.currentTarget.classList.add('hidden'); });
-    document.querySelectorAll('.theme-choice').forEach(button => button.addEventListener('click', () => { document.documentElement.dataset.theme = button.dataset.theme; localStorage.setItem('arpimc-theme', button.dataset.theme); void window.applyCoslo(); q('#themePanel')?.classList.add('hidden'); }));
+    document.querySelectorAll('.theme-choice').forEach(button => button.addEventListener('click', () => { const theme = button.dataset.theme; if (!manualThemes.has(theme)) return; document.documentElement.dataset.theme = theme; localStorage.setItem(THEME_KEY, theme); void window.applyCoslo(); q('#themePanel')?.classList.add('hidden'); }));
     q('#cosloAccent')?.addEventListener('input', event => saveCoslo({ accent: event.target.value }));
     q('#cosloSurface')?.addEventListener('input', event => saveCoslo({ surface: event.target.value }));
     q('#cosloContrast')?.addEventListener('change', event => saveCoslo({ contrast: event.target.checked }));
