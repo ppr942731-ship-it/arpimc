@@ -20,6 +20,20 @@ Sebelum melanjutkan repo atau mengubah kode, baca [README-MANUS.md](README-MANUS
 - Template share WhatsApp memakai link hasil ArpiMC Zone dan sumber dicantumkan sesuai kebutuhan konten.
 - Tampilan responsif untuk mobile dan dukungan PWA.
 
+## Struktur halaman
+
+- **Pusat Utama:** domain utama ArpiMC Zone, `https://arpimc.zone.id`.
+- **Naungan:** halaman koleksi dan informasi seperti `/skin`, `/addon`, `/game`, `/tools`, dan `/info`.
+- **Cabang Naungan:** halaman detail atau preview item, seperti `/share/skin/{item}`, `/share/addon/{item}`, `/share/game/{item}`, dan `/share/tools/{item}`.
+
+## Pusat Artikel
+
+Pusat artikel berada di [`/h/artikel`](https://arpimc.zone.id/h/artikel). Artikel di dalamnya membahas panduan penggunaan, identitas dan struktur Naungan, sejarah, perkembangan koleksi, Info, serta tema ArpiMC Zone.
+
+- [Apa Itu Naungan ArpiMC Zone?](h/artikel/naungan/index.html)
+- [Mengenal Naungan dan Cabang Naungan](h/artikel/cabang-naungan/index.html)
+- [Cara memasang koleksi ArpiMC](artikel/f/cara-pasang-koleksi-arpimc/index.html)
+
 ### Preview sosial
 
 Preview share dibuat otomatis melalui workflow GitHub Actions ketika file katalog berubah. Struktur URL yang digunakan:
@@ -91,6 +105,11 @@ Field dapat mengikuti struktur data yang sudah digunakan oleh katalog aktif. Jan
 ├── index.html              # Shell halaman utama
 ├── script.js               # Routing, katalog, kartu, dan detail
 ├── style.css               # Tampilan responsif dan tema
+├── h/artikel/               # Pusat Artikel dan artikel identitas/perkembangan
+├── artikel/f/               # Panduan pemasangan koleksi
+├── artikel.css              # Tampilan halaman artikel
+├── artikel.js               # Interaksi halaman artikel
+├── sw-artikel.js            # Service worker halaman artikel
 ├── preview.js              # Preview konten/detail
 ├── wa-template.js           # Template share WhatsApp
 ├── owner-panel.js           # UI kalkulator dan panel owner
@@ -187,6 +206,11 @@ Katalog dan halaman share ArpiMC Zone
 - Jangan menghapus atau menimpa katalog aktif dengan backup lama tanpa pemeriksaan isi.
 - File eksternal tidak dihapus ketika entry katalog dihapus.
 
-## Lisensi dan kontribusi
+## Lisensi
 
 Hak cipta kode dan konten mengikuti ketentuan pemilik repository. Kontribusi atau perubahan besar harus mempertahankan fitur katalog, routing share, keamanan endpoint owner, dan kompatibilitas mobile.
+
+## Contributors
+
+- **Pemilik proyek:** [ppr942731-ship-it](https://github.com/ppr942731-ship-it).
+- **Agents dan contributors:** terima kasih kepada semua yang membantu pengembangan, dokumentasi, pengujian, dan pemeliharaan ArpiMC Zone.
