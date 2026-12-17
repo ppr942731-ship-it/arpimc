@@ -4,6 +4,10 @@ ArpiMC Zone adalah website komunitas Minecraft untuk menemukan dan membagikan **
 
 Website ini menggunakan katalog JSON, halaman detail/share, preview sosial otomatis, serta panel owner server-side untuk mengelola asset melalui GitHub API.
 
+## Panduan agent
+
+Sebelum melanjutkan repo atau mengubah kode, baca [README-MANUS.md](README-MANUS.md) bersama README ini. Dokumen tersebut memuat aturan kerja khusus dari pemilik repo.
+
 ## Fitur utama
 
 ### Koleksi dan discovery
