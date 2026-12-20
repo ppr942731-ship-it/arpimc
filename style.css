@@ -239,41 +239,41 @@ html::-webkit-scrollbar-thumb:active{background:var(--primary2)}
 @media(max-width:480px){.christmas-scene{margin-top:2px;padding:10px 9px 10px;border-radius:14px}.christmas-greeting{gap:12px}.christmas-greeting-copy strong{letter-spacing:.08em}.christmas-greeting-copy span{font-size:9px;letter-spacing:.08em}.christmas-icon{font-size:29px}}
 @media(prefers-reduced-motion:reduce){[data-theme="christmas"] body::before,[data-theme="christmas"] body::after{animation:none}}
 
-/* Tema Minecraft bergaya blok/pixel dengan kontras tinggi. */
-[data-theme="minecraft"]{--bg:#1c1c1c;--bg-alt:#bdbdbd;--surface:#c8c8c8;--text:#f5f5f5;--muted:#343434;--primary:#454545;--primary2:#303030;--border:#080808;--shadow:4px 4px 0 #050505;--shadow2:6px 6px 0 #050505;--r:2px;--rl:3px}
-[data-theme="minecraft"] body{background-color:#202020;background-image:repeating-conic-gradient(#292929 0 25%,#202020 0 50%);background-size:32px 32px;background-attachment:fixed}
-[data-theme="minecraft"] .site-header{background:#bcbcbc;color:#101010;border-bottom:4px solid #050505;box-shadow:0 4px 0 #555}
-[data-theme="minecraft"] .site-header .brand{font-family:"Courier New",monospace;font-weight:900;letter-spacing:.04em;text-shadow:1px 1px 0 #fff}
-[data-theme="minecraft"] .icon-button,[data-theme="minecraft"] .download-zone{border:3px solid #080808;border-radius:2px;background:#444;color:#fff;box-shadow:inset 0 0 0 2px #aaa,3px 3px 0 #050505;text-shadow:1px 1px #111}
-[data-theme="minecraft"] .catalog-ticker{border:3px solid #050505;border-radius:2px;background:#c8c8c8;color:#111;box-shadow:4px 4px 0 #050505}
-[data-theme="minecraft"] .catalog-ticker-label{background:#444;color:#fff;border-right:3px solid #050505}
-[data-theme="minecraft"] .page-heading h1{color:#fff;text-shadow:2px 2px #111}
-[data-theme="minecraft"] .page-heading p:last-child{color:#e6e6e6;text-shadow:1px 1px #111}
-[data-theme="minecraft"] .eyebrow{color:#fff;text-shadow:1px 1px #111}
-[data-theme="minecraft"] .stat-card,[data-theme="minecraft"] .content-card,[data-theme="minecraft"] .info-card{background:#c8c8c8;color:#111;border:3px solid #080808;border-radius:2px;box-shadow:4px 4px 0 #050505}
-[data-theme="minecraft"] .card-body,[data-theme="minecraft"] .info-card{color:#111}
-[data-theme="minecraft"] .card-title,[data-theme="minecraft"] .info-card h2,[data-theme="minecraft"] .stat-card strong{color:#090909}
-[data-theme="minecraft"] .card-kicker,[data-theme="minecraft"] .stat-card span{color:#292929}
-[data-theme="minecraft"] .card-desc,[data-theme="minecraft"] .info-card p,[data-theme="minecraft"] .info-link,[data-theme="minecraft"] .info-link-copy b{color:#252525}
-[data-theme="minecraft"] .card-button,[data-theme="minecraft"] .action-button{border:3px solid #080808;border-radius:2px;background:#555;color:#fff;box-shadow:inset 0 0 0 2px #aaa;text-shadow:1px 1px #111}
-[data-theme="minecraft"] .card-download,[data-theme="minecraft"] .action-button.secondary{background:#dedede;color:#111;text-shadow:none;border:3px solid #080808;box-shadow:inset 0 0 0 2px #fff}
-[data-theme="minecraft"] .filter-tab{border:3px solid #080808;border-radius:2px;background:#c8c8c8;color:#111;box-shadow:3px 3px 0 #050505}
-[data-theme="minecraft"] .filter-tab.active{background:#454545;color:#fff;box-shadow:inset 0 0 0 2px #aaa,3px 3px 0 #050505}
-[data-theme="minecraft"] .bottom-nav{background:#c8c8c8;color:#111;border-top:4px solid #050505;box-shadow:0 -3px 0 #666}
-[data-theme="minecraft"] .nav-item{color:#333}
-[data-theme="minecraft"] .nav-item.active{color:#080808;text-shadow:1px 1px #fff}
-[data-theme="minecraft"] .theme-backdrop{background:rgba(0,0,0,.72)}
-[data-theme="minecraft"] .theme-panel{background:#c8c8c8;color:#111;border:4px solid #050505;border-right:0;border-radius:2px 0 0 2px;box-shadow:-6px 0 0 #555}
-[data-theme="minecraft"] .theme-head h2,[data-theme="minecraft"] .theme-subtitle{color:#111}
-[data-theme="minecraft"] .theme-choice{border:3px solid #080808;border-radius:2px;background:#dedede;color:#111;box-shadow:3px 3px 0 #050505}
-[data-theme="minecraft"] .theme-choice[data-theme="minecraft"]{background:#444;color:#fff;box-shadow:inset 0 0 0 2px #aaa,3px 3px 0 #050505}
+/* Tema Minecraft bergaya blok/pixel: hutan, rumput, daun, dan kayu. */
+[data-theme="minecraft"]{--bg:#193323;--bg-alt:#d3e1bf;--surface:#e4edd5;--text:#f4f3e7;--muted:#33452f;--primary:#326c38;--primary2:#28572e;--border:#17311f;--shadow:4px 4px 0 #102016;--shadow2:6px 6px 0 #102016;--r:2px;--rl:3px}
+[data-theme="minecraft"] body{background-color:#193323;background-image:repeating-conic-gradient(#23422e 0 25%,#1c3424 0 50%);background-size:32px 32px;background-attachment:fixed}
+[data-theme="minecraft"] .site-header{background:#493826;color:#fff4d8;border-bottom:4px solid #5a923c;box-shadow:0 4px 0 #102016}
+[data-theme="minecraft"] .site-header .brand{font-family:"Courier New",monospace;font-weight:900;letter-spacing:.04em;text-shadow:2px 2px #24190f}
+[data-theme="minecraft"] .icon-button,[data-theme="minecraft"] .download-zone,[data-theme="minecraft"] .language-button{border:3px solid #14281a;border-radius:2px;background:#326c38;color:#fff;box-shadow:inset 0 0 0 2px #77a75c,3px 3px 0 #102016;text-shadow:1px 1px #193323}
+[data-theme="minecraft"] .catalog-ticker{border:3px solid #17311f;border-radius:2px;background:#e4edd5;color:#172719;box-shadow:4px 4px 0 #102016}
+[data-theme="minecraft"] .catalog-ticker-label{background:#493826;color:#fff4d8;border-right:3px solid #17311f}
+[data-theme="minecraft"] .page-heading h1{color:#f4f3e7;text-shadow:2px 2px #102016}
+[data-theme="minecraft"] .page-heading p:last-child{color:#e1ead3;text-shadow:1px 1px #102016}
+[data-theme="minecraft"] .eyebrow{color:#d7e9bd;text-shadow:1px 1px #102016}
+[data-theme="minecraft"] .stat-card,[data-theme="minecraft"] .content-card,[data-theme="minecraft"] .info-card{background:#e4edd5;color:#172719;border:3px solid #17311f;border-radius:2px;box-shadow:4px 4px 0 #102016}
+[data-theme="minecraft"] .card-body,[data-theme="minecraft"] .info-card{color:#172719}
+[data-theme="minecraft"] .card-title,[data-theme="minecraft"] .info-card h2,[data-theme="minecraft"] .stat-card strong{color:#172719}
+[data-theme="minecraft"] .card-kicker,[data-theme="minecraft"] .stat-card span{color:#28572e}
+[data-theme="minecraft"] .card-desc,[data-theme="minecraft"] .info-card p,[data-theme="minecraft"] .info-link,[data-theme="minecraft"] .info-link-copy b{color:#283923}
+[data-theme="minecraft"] .card-button,[data-theme="minecraft"] .action-button{border:3px solid #17311f;border-radius:2px;background:#326c38;color:#fff;box-shadow:inset 0 0 0 2px #77a75c;text-shadow:1px 1px #193323}
+[data-theme="minecraft"] .card-download,[data-theme="minecraft"] .action-button.secondary{background:#d3e1bf;color:#172719;text-shadow:none;border:3px solid #17311f;box-shadow:inset 0 0 0 2px #f3f6e9}
+[data-theme="minecraft"] .filter-tab{border:3px solid #17311f;border-radius:2px;background:#d3e1bf;color:#172719;box-shadow:3px 3px 0 #102016}
+[data-theme="minecraft"] .filter-tab.active{background:#326c38;color:#fff;box-shadow:inset 0 0 0 2px #77a75c,3px 3px 0 #102016}
+[data-theme="minecraft"] .bottom-nav{background:#d3e1bf;color:#172719;border-top:4px solid #5a923c;box-shadow:0 -3px 0 #102016}
+[data-theme="minecraft"] .nav-item{color:#33452f}
+[data-theme="minecraft"] .nav-item.active{color:#17311f;text-shadow:1px 1px #eff4e4}
+[data-theme="minecraft"] .theme-backdrop{background:rgba(5,17,9,.76)}
+[data-theme="minecraft"] .theme-panel{background:#e4edd5;color:#172719;border:4px solid #17311f;border-right:0;border-radius:2px 0 0 2px;box-shadow:-6px 0 0 #102016}
+[data-theme="minecraft"] .theme-head h2,[data-theme="minecraft"] .theme-subtitle{color:#172719}
+[data-theme="minecraft"] .theme-choice{border:3px solid #17311f;border-radius:2px;background:#d3e1bf;color:#172719;box-shadow:3px 3px 0 #102016}
+[data-theme="minecraft"] .theme-choice[data-theme="minecraft"]{background:#326c38;color:#fff;box-shadow:inset 0 0 0 2px #77a75c,3px 3px 0 #102016}
 [data-theme="minecraft"] .back-button,[data-theme="minecraft"] .detail-info{border-radius:2px}
-[data-theme="minecraft"] .detail-info{background:#c8c8c8;color:#111;border:3px solid #080808;box-shadow:4px 4px 0 #050505}
-[data-theme="minecraft"] .detail-info h1,[data-theme="minecraft"] .detail-info>p,[data-theme="minecraft"] .meta-line{color:#202020}
-[data-theme="minecraft"] .toast{border:3px solid #080808;border-radius:2px;background:#c8c8c8;color:#111;box-shadow:4px 4px 0 #050505}
-[data-theme="minecraft"] .catalog-search{border:3px solid #080808;border-radius:2px;background:#dedede;box-shadow:3px 3px 0 #050505}
-[data-theme="minecraft"] .catalog-search svg{stroke:#222}
-[data-theme="minecraft"] .catalog-search input{color:#111}
-[data-theme="minecraft"] .catalog-search input::placeholder{color:#383838;opacity:1}
-[data-theme="minecraft"] .catalog-search button{border:2px solid #080808;border-radius:2px;background:#555;color:#fff}
-[data-theme="minecraft"] .catalog-sort select{border:3px solid #080808;border-radius:2px;background:#c8c8c8;color:#111;box-shadow:3px 3px 0 #050505}
+[data-theme="minecraft"] .detail-info{background:#e4edd5;color:#172719;border:3px solid #17311f;box-shadow:4px 4px 0 #102016}
+[data-theme="minecraft"] .detail-info h1,[data-theme="minecraft"] .detail-info>p,[data-theme="minecraft"] .meta-line{color:#283923}
+[data-theme="minecraft"] .toast{border:3px solid #17311f;border-radius:2px;background:#e4edd5;color:#172719;box-shadow:4px 4px 0 #102016}
+[data-theme="minecraft"] .catalog-search{border:3px solid #17311f;border-radius:2px;background:#f0f4e6;box-shadow:3px 3px 0 #102016}
+[data-theme="minecraft"] .catalog-search svg{stroke:#28572e}
+[data-theme="minecraft"] .catalog-search input{color:#172719}
+[data-theme="minecraft"] .catalog-search input::placeholder{color:#33452f;opacity:1}
+[data-theme="minecraft"] .catalog-search button{border:2px solid #17311f;border-radius:2px;background:#326c38;color:#fff}
+[data-theme="minecraft"] .catalog-sort select{border:3px solid #17311f;border-radius:2px;background:#d3e1bf;color:#172719;box-shadow:3px 3px 0 #102016}
