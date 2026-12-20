@@ -238,3 +238,23 @@ html::-webkit-scrollbar-thumb:active{background:var(--primary2)}
 @keyframes christmas-snowfall{to{background-position:45px 220px}}
 @media(max-width:480px){.christmas-scene{margin-top:2px;padding:10px 9px 10px;border-radius:14px}.christmas-greeting{gap:12px}.christmas-greeting-copy strong{letter-spacing:.08em}.christmas-greeting-copy span{font-size:9px;letter-spacing:.08em}.christmas-icon{font-size:29px}}
 @media(prefers-reduced-motion:reduce){[data-theme="christmas"] body::before,[data-theme="christmas"] body::after{animation:none}}
+
+/* Tema Minecraft, Nether, dan The End. */
+[data-theme="minecraft"]{--bg:#eaf2e2;--bg-alt:#dce9cf;--surface:#f9fcf3;--text:#253421;--muted:#63725c;--primary:#438d3b;--primary2:#31702e;--border:rgba(63,115,53,.2);--shadow:0 3px 12px rgba(48,95,38,.08);--shadow2:0 6px 20px rgba(48,95,38,.14)}
+[data-theme="minecraft"] body{background-image:linear-gradient(90deg,rgba(88,130,62,.035) 1px,transparent 1px),linear-gradient(rgba(88,130,62,.035) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+[data-theme="minecraft"] .site-header{border-bottom:3px solid #6e9d48}
+[data-theme="minecraft"] .catalog-ticker-label{background:#438d3b}
+[data-theme="minecraft"] .bottom-nav{border-top-color:rgba(67,141,59,.35)}
+[data-theme="minecraft"] .theme-choice[data-theme="minecraft"]{border-color:#438d3b;box-shadow:inset 3px 0 #438d3b}
+[data-theme="nether"]{--bg:#241019;--bg-alt:#351720;--surface:#2b111a;--text:#fff0e4;--muted:#c79b8c;--primary:#f05a28;--primary2:#c83c20;--border:rgba(255,113,58,.24);--shadow:0 3px 14px rgba(0,0,0,.24);--shadow2:0 7px 22px rgba(0,0,0,.34)}
+[data-theme="nether"] body{background-image:radial-gradient(ellipse at 82% 4%,rgba(233,76,34,.16),transparent 36%),radial-gradient(circle at 12% 40%,rgba(125,31,36,.2),transparent 33%);background-attachment:fixed}
+[data-theme="nether"] .site-header{border-bottom:3px solid #f05a28}
+[data-theme="nether"] .catalog-ticker-label{background:#d84b25}
+[data-theme="nether"] .bottom-nav{border-top-color:rgba(240,90,40,.42)}
+[data-theme="nether"] .theme-choice[data-theme="nether"]{border-color:#f05a28;box-shadow:inset 3px 0 #f05a28}
+[data-theme="the-end"]{--bg:#11101d;--bg-alt:#211d31;--surface:#191727;--text:#f5efff;--muted:#b3a9c9;--primary:#9d79e8;--primary2:#7956c7;--border:rgba(174,142,232,.22);--shadow:0 3px 14px rgba(0,0,0,.25);--shadow2:0 7px 22px rgba(0,0,0,.36)}
+[data-theme="the-end"] body{background-image:radial-gradient(1.5px 1.5px at 24px 31px,rgba(223,208,255,.72) 98%,transparent),radial-gradient(1px 1px at 113px 82px,rgba(196,174,248,.58) 98%,transparent),radial-gradient(1px 1px at 72px 147px,rgba(235,225,255,.46) 98%,transparent);background-size:180px 180px;background-attachment:fixed}
+[data-theme="the-end"] .site-header{border-bottom:3px solid #9d79e8}
+[data-theme="the-end"] .catalog-ticker-label{background:#7956c7}
+[data-theme="the-end"] .bottom-nav{border-top-color:rgba(157,121,232,.42)}
+[data-theme="the-end"] .theme-choice[data-theme="the-end"]{border-color:#9d79e8;box-shadow:inset 3px 0 #9d79e8}
