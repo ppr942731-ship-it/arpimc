@@ -138,11 +138,12 @@
   };
   function saveCoslo(patch) { try { localStorage.setItem(COSLO_KEY, JSON.stringify({ ...readCoslo(), ...patch })); void window.applyCoslo(); } catch { window.toast?.('Pengaturan Coslo tidak bisa disimpan di perangkat ini.'); } }
 
-  const manualThemes = new Set(['default', 'neobrutal', 'dark', 'nori', 'coslo', 'liquid', 'christmas', 'minecraft', 'nether', 'the-end']);
+  const manualThemes = new Set(['default', 'neobrutal', 'dark', 'nori', 'coslo', 'liquid', 'christmas', 'minecraft']);
   function getManualTheme() {
     let saved = localStorage.getItem(THEME_KEY) || 'default';
     if (saved === 'ios') { saved = 'default'; localStorage.setItem(THEME_KEY, saved); }
-    return manualThemes.has(saved) ? saved : 'default';
+    if (!manualThemes.has(saved)) { localStorage.setItem(THEME_KEY, 'default'); return 'default'; }
+    return saved;
   }
   function isChristmasDate(date = new Date()) {
     try {
